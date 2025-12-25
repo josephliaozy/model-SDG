@@ -1,0 +1,596 @@
+2025-12-23 14:21:29,921 - INFO - Log directory: ./libcity/log
+2025-12-23 14:21:29,922 - INFO - Begin pipeline, task=traffic_state_pred, model_name=SDGFormer, dataset_name=PeMS08, exp_id=57242
+2025-12-23 14:21:29,922 - INFO - {'task': 'traffic_state_pred', 'model': 'SDGFormer', 'dataset': 'PeMS08', 'saved_model': True, 'train': True, 'local_rank': 0, 'initial_ckpt': None, 'dataset_class': 'SDGFormerDataset', 'input_window': 12, 'output_window': 12, 'train_rate': 0.6, 'eval_rate': 0.2, 'batch_size': 16, 'add_time_in_day': True, 'add_day_in_week': True, 'step_size': 2776, 'max_epoch': 200, 'bidir': True, 'far_mask_delta': 7, 'cluster_method': 'kshape', 'cand_key_days': 21, 'seed': 1, 'type_ln': 'pre', 'set_loss': 'huber', 'huber_delta': 2, 'mode': 'average', 'graph': 1, 'executor': 'SDGFormerExecutor', 'evaluator': 'TrafficStateEvaluator', 'embed_dim': 64, 'skip_dim': 256, 'geo_num_heads': 4, 'sem_num_heads': 2, 't_num_heads': 2, 'mlp_ratio': 4, 'qkv_bias': True, 'drop': 0, 'attn_drop': 0, 'drop_path': 0.3, 's_attn_size': 3, 't_attn_size': 1, 'enc_depth': 6, 'type_short_path': 'hop', 'scaler': 'standard', 'load_external': True, 'normal_external': False, 'ext_scaler': 'none', 'learner': 'adamw', 'learning_rate': 0.001, 'weight_decay': 0.05, 'lr_decay': True, 'lr_scheduler': 'cosinelr', 'lr_eta_min': 0.0001, 'lr_decay_ratio': 0.1, 'lr_warmup_epoch': 5, 'lr_warmup_init': 1e-06, 'clip_grad_norm': True, 'max_grad_norm': 5, 'use_early_stop': True, 'patience': 50, 'task_level': 0, 'use_curriculum_learning': True, 'random_flip': True, 'quan_delta': 0.25, 'dtw_delta': 5, 'cache_dataset': True, 'num_workers': 0, 'pad_with_last_sample': True, 'lape_dim': 8, 'gpu': True, 'gpu_id': 0, 'train_loss': 'none', 'epoch': 0, 'lr_epsilon': 1e-08, 'lr_beta1': 0.9, 'lr_beta2': 0.999, 'lr_alpha': 0.99, 'lr_momentum': 0, 'steps': [5, 20, 40, 70], 'lr_T_max': 30, 'lr_patience': 10, 'lr_threshold': 0.0001, 'log_level': 'INFO', 'log_every': 1, 'load_best_epoch': True, 'hyper_tune': False, 'grad_accmu_steps': 1, 'metrics': ['MAE', 'MAPE', 'RMSE', 'masked_MAE', 'masked_MAPE', 'masked_RMSE'], 'save_modes': ['csv'], 'geo': {'including_types': ['Point'], 'Point': {}}, 'rel': {'including_types': ['geo'], 'geo': {'cost': 'num'}}, 'dyna': {'including_types': ['state'], 'state': {'entity_id': 'geo_id', 'traffic_flow': 'num', 'traffic_occupancy': 'num', 'traffic_speed': 'num'}}, 'data_col': ['traffic_flow'], 'weight_col': 'cost', 'data_files': ['PeMS08'], 'geo_file': 'PeMS08', 'rel_file': 'PeMS08', 'output_dim': 1, 'time_intervals': 300, 'init_weight_inf_or_zero': 'zero', 'set_weight_link_or_dist': 'link', 'calculate_weight_adj': False, 'weight_adj_epsilon': 0.1, 'distributed': False, 'device': device(type='cuda', index=0), 'exp_id': 57242}
+2025-12-23 14:21:30,815 - INFO - Loaded file PeMS08.geo, num_nodes=170
+2025-12-23 14:21:30,817 - INFO - set_weight_link_or_dist: link
+2025-12-23 14:21:30,817 - INFO - init_weight_inf_or_zero: zero
+2025-12-23 14:21:30,818 - INFO - Loaded file PeMS08.rel, shape=(170, 170)
+2025-12-23 14:21:30,818 - INFO - Max adj_mx value = 1.0
+2025-12-23 14:21:38,933 - INFO - Loading file PeMS08.dyna
+2025-12-23 14:21:40,137 - INFO - Loaded file PeMS08.dyna, shape=(17856, 170, 1)
+2025-12-23 14:21:40,148 - INFO - Load DTW matrix from ./libcity/cache/dataset_cache/dtw_PeMS08.npy
+2025-12-23 14:21:40,149 - INFO - Loading ./libcity/cache/dataset_cache/sdgformer_point_based_PeMS08_12_12_0.6_1_0.2_standard_16_True_True_True_True_traffic_flow.npz
+2025-12-23 14:21:45,643 - INFO - train	x: (10700, 12, 170, 10), y: (10700, 12, 170, 10)
+2025-12-23 14:21:45,643 - INFO - eval	x: (3566, 12, 170, 10), y: (3566, 12, 170, 10)
+2025-12-23 14:21:45,643 - INFO - test	x: (3567, 12, 170, 10), y: (3567, 12, 170, 10)
+2025-12-23 14:21:45,864 - INFO - StandardScaler mean: 229.8431355598314, std: 145.62553066568907
+2025-12-23 14:21:45,864 - INFO - NoneScaler
+2025-12-23 14:21:50,152 - INFO - Loaded file ./libcity/cache/dataset_cache/pattern_keys_kshape_PeMS08_21_3_16_5.npy
+2025-12-23 14:21:50,871 - INFO - SDGFormer(
+  (enc_embed_layer): DataEmbedding(
+    (value_embedding): TokenEmbedding(
+      (token_embed): Linear(in_features=1, out_features=64, bias=True)
+      (norm): Identity()
+    )
+    (value_embedding1): TokenEmbedding(
+      (token_embed): Linear(in_features=1, out_features=64, bias=True)
+      (norm): Identity()
+    )
+    (position_encoding): PositionalEncoding()
+    (daytime_embedding): Embedding(1440, 64)
+    (weekday_embedding): Embedding(7, 64)
+    (spatial_embedding): LaplacianPE(
+      (embedding_lap_pos_enc): Linear(in_features=8, out_features=64, bias=True)
+    )
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (encoder_blocks): ModuleList(
+    (0): STEncoderBlock(
+      (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (st_attn): STEncoder(
+        (Linear3): Linear(in_features=64, out_features=32, bias=True)
+        (Linear2): Linear(in_features=64, out_features=32, bias=True)
+        (Linear1): Linear(in_features=64, out_features=32, bias=True)
+        (temporal_block): HybridTemporalBlock(
+          (hp_filter): Hp_filter()
+          (trend_attn): SelfAttentionLayer(
+            (attn): AttentionLayer(
+              (FC_Q): Linear(in_features=64, out_features=64, bias=True)
+              (FC_K): Linear(in_features=64, out_features=64, bias=True)
+              (FC_V): Linear(in_features=64, out_features=64, bias=True)
+              (out_proj): Linear(in_features=64, out_features=64, bias=True)
+            )
+            (feed_forward): Sequential(
+              (0): Linear(in_features=64, out_features=128, bias=True)
+              (1): ReLU(inplace=True)
+              (2): Linear(in_features=128, out_features=64, bias=True)
+            )
+            (ln1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (ln2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (dropout1): Dropout(p=0.1, inplace=False)
+            (dropout2): Dropout(p=0.1, inplace=False)
+          )
+          (trend_proj): Linear(in_features=64, out_features=32, bias=True)
+          (fsdh_detail): Advanced_FSDH(
+            (pre_conv): Sequential(
+              (0): Conv2d(320, 64, kernel_size=(1, 1), stride=(1, 1))
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (se_block): SEBlock(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=64, out_features=16, bias=False)
+                (1): ReLU(inplace=True)
+                (2): Linear(in_features=16, out_features=64, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (mix_conv): MixScaleConv(
+              (conv_t): Conv2d(64, 16, kernel_size=(3, 1), stride=(1, 1), padding=(1, 0))
+              (conv_s): Conv2d(64, 16, kernel_size=(1, 3), stride=(1, 1), padding=(0, 1))
+              (fusion): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+              (norm): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (act): GELU(approximate='none')
+            )
+            (projection): Linear(in_features=32, out_features=32, bias=True)
+          )
+          (fusion_proj): Linear(in_features=64, out_features=32, bias=True)
+          (norm): LayerNorm((32,), eps=1e-05, elementwise_affine=True)
+          (act): GELU(approximate='none')
+        )
+        (proj): Linear(in_features=64, out_features=64, bias=True)
+        (proj_drop): Dropout(p=0, inplace=False)
+      )
+      (drop_path): Identity()
+      (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=64, out_features=256, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=256, out_features=64, bias=True)
+        (drop): Dropout(p=0, inplace=False)
+      )
+    )
+    (1-5): 5 x STEncoderBlock(
+      (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (st_attn): STEncoder(
+        (Linear3): Linear(in_features=64, out_features=32, bias=True)
+        (Linear2): Linear(in_features=64, out_features=32, bias=True)
+        (Linear1): Linear(in_features=64, out_features=32, bias=True)
+        (temporal_block): HybridTemporalBlock(
+          (hp_filter): Hp_filter()
+          (trend_attn): SelfAttentionLayer(
+            (attn): AttentionLayer(
+              (FC_Q): Linear(in_features=64, out_features=64, bias=True)
+              (FC_K): Linear(in_features=64, out_features=64, bias=True)
+              (FC_V): Linear(in_features=64, out_features=64, bias=True)
+              (out_proj): Linear(in_features=64, out_features=64, bias=True)
+            )
+            (feed_forward): Sequential(
+              (0): Linear(in_features=64, out_features=128, bias=True)
+              (1): ReLU(inplace=True)
+              (2): Linear(in_features=128, out_features=64, bias=True)
+            )
+            (ln1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (ln2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+            (dropout1): Dropout(p=0.1, inplace=False)
+            (dropout2): Dropout(p=0.1, inplace=False)
+          )
+          (trend_proj): Linear(in_features=64, out_features=32, bias=True)
+          (fsdh_detail): Advanced_FSDH(
+            (pre_conv): Sequential(
+              (0): Conv2d(320, 64, kernel_size=(1, 1), stride=(1, 1))
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (se_block): SEBlock(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=64, out_features=16, bias=False)
+                (1): ReLU(inplace=True)
+                (2): Linear(in_features=16, out_features=64, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (mix_conv): MixScaleConv(
+              (conv_t): Conv2d(64, 16, kernel_size=(3, 1), stride=(1, 1), padding=(1, 0))
+              (conv_s): Conv2d(64, 16, kernel_size=(1, 3), stride=(1, 1), padding=(0, 1))
+              (fusion): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+              (norm): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (act): GELU(approximate='none')
+            )
+            (projection): Linear(in_features=32, out_features=32, bias=True)
+          )
+          (fusion_proj): Linear(in_features=64, out_features=32, bias=True)
+          (norm): LayerNorm((32,), eps=1e-05, elementwise_affine=True)
+          (act): GELU(approximate='none')
+        )
+        (proj): Linear(in_features=64, out_features=64, bias=True)
+        (proj_drop): Dropout(p=0, inplace=False)
+      )
+      (drop_path): DropPath()
+      (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=64, out_features=256, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=256, out_features=64, bias=True)
+        (drop): Dropout(p=0, inplace=False)
+      )
+    )
+  )
+  (skip_convs): ModuleList(
+    (0-5): 6 x Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+  )
+  (end_conv1): Conv2d(12, 12, kernel_size=(1, 1), stride=(1, 1))
+  (end_conv2): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+)
+2025-12-23 14:21:50,874 - INFO - enc_embed_layer.value_embedding.token_embed.weight	torch.Size([64, 1])	cuda:0	True
+2025-12-23 14:21:50,874 - INFO - enc_embed_layer.value_embedding.token_embed.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - enc_embed_layer.value_embedding1.token_embed.weight	torch.Size([64, 1])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - enc_embed_layer.value_embedding1.token_embed.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - enc_embed_layer.daytime_embedding.weight	torch.Size([1440, 64])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - enc_embed_layer.weekday_embedding.weight	torch.Size([7, 64])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - enc_embed_layer.spatial_embedding.embedding_lap_pos_enc.weight	torch.Size([64, 8])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - enc_embed_layer.spatial_embedding.embedding_lap_pos_enc.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - encoder_blocks.0.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - encoder_blocks.0.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - encoder_blocks.0.st_attn.node_embeddings	torch.Size([170, 10])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - encoder_blocks.0.st_attn.attn1	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - encoder_blocks.0.st_attn.attn2	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,875 - INFO - encoder_blocks.0.st_attn.attn3	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.Linear3.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.Linear3.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.Linear2.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.Linear2.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.Linear1.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.Linear1.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.FC_Q.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.FC_Q.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.FC_K.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.FC_K.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.FC_V.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.FC_V.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.out_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.attn.out_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,876 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.feed_forward.0.weight	torch.Size([128, 64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.feed_forward.0.bias	torch.Size([128])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.feed_forward.2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.feed_forward.2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.ln1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.ln1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.ln2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_attn.ln2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.trend_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.pre_conv.0.weight	torch.Size([64, 320, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.pre_conv.0.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.pre_conv.1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,877 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.pre_conv.1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.se_block.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.se_block.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.weight	torch.Size([16, 64, 3, 1])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.weight	torch.Size([16, 64, 1, 3])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.weight	torch.Size([32, 32, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,878 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.mix_conv.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.projection.weight	torch.Size([32, 32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.fsdh_detail.projection.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.fusion_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.fusion_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.temporal_block.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.st_attn.proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,879 - INFO - encoder_blocks.0.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.0.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.0.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.0.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.0.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.0.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.1.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.1.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.1.st_attn.node_embeddings	torch.Size([170, 10])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.1.st_attn.attn1	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,880 - INFO - encoder_blocks.1.st_attn.attn2	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.attn3	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.Linear3.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.Linear3.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.Linear2.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.Linear2.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.Linear1.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.Linear1.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.FC_Q.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.FC_Q.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.FC_K.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.FC_K.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.FC_V.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.FC_V.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.out_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,881 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.attn.out_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.feed_forward.0.weight	torch.Size([128, 64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.feed_forward.0.bias	torch.Size([128])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.feed_forward.2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.feed_forward.2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.ln1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.ln1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.ln2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_attn.ln2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.trend_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.pre_conv.0.weight	torch.Size([64, 320, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.pre_conv.0.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.pre_conv.1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,882 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.pre_conv.1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.se_block.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.se_block.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.weight	torch.Size([16, 64, 3, 1])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.weight	torch.Size([16, 64, 1, 3])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.weight	torch.Size([32, 32, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.mix_conv.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.projection.weight	torch.Size([32, 32])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fsdh_detail.projection.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,883 - INFO - encoder_blocks.1.st_attn.temporal_block.fusion_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,884 - INFO - encoder_blocks.1.st_attn.temporal_block.fusion_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,884 - INFO - encoder_blocks.1.st_attn.temporal_block.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,884 - INFO - encoder_blocks.1.st_attn.temporal_block.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,884 - INFO - encoder_blocks.1.st_attn.proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,884 - INFO - encoder_blocks.1.st_attn.proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,885 - INFO - encoder_blocks.1.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,885 - INFO - encoder_blocks.1.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,885 - INFO - encoder_blocks.1.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-23 14:21:50,885 - INFO - encoder_blocks.1.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,885 - INFO - encoder_blocks.1.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-23 14:21:50,885 - INFO - encoder_blocks.1.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,885 - INFO - encoder_blocks.2.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.node_embeddings	torch.Size([170, 10])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.attn1	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.attn2	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.attn3	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.Linear3.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.Linear3.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.Linear2.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.Linear2.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.Linear1.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.Linear1.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.FC_Q.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.FC_Q.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,886 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.FC_K.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.FC_K.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.FC_V.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.FC_V.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.out_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.attn.out_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.feed_forward.0.weight	torch.Size([128, 64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.feed_forward.0.bias	torch.Size([128])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.feed_forward.2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.feed_forward.2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.ln1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,887 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.ln1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.ln2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_attn.ln2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.trend_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.pre_conv.0.weight	torch.Size([64, 320, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.pre_conv.0.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.pre_conv.1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.pre_conv.1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.se_block.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.se_block.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.weight	torch.Size([16, 64, 3, 1])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.weight	torch.Size([16, 64, 1, 3])	cuda:0	True
+2025-12-23 14:21:50,888 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.weight	torch.Size([32, 32, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.mix_conv.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.projection.weight	torch.Size([32, 32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fsdh_detail.projection.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fusion_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.fusion_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.temporal_block.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,889 - INFO - encoder_blocks.2.st_attn.proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.2.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.2.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.2.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.2.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.2.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.2.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.3.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.3.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.3.st_attn.node_embeddings	torch.Size([170, 10])	cuda:0	True
+2025-12-23 14:21:50,890 - INFO - encoder_blocks.3.st_attn.attn1	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.attn2	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.attn3	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.Linear3.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.Linear3.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.Linear2.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.Linear2.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.Linear1.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.Linear1.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.FC_Q.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.FC_Q.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.FC_K.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.FC_K.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.FC_V.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.FC_V.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,891 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.out_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.attn.out_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.feed_forward.0.weight	torch.Size([128, 64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.feed_forward.0.bias	torch.Size([128])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.feed_forward.2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.feed_forward.2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.ln1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.ln1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.ln2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_attn.ln2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.trend_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.pre_conv.0.weight	torch.Size([64, 320, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,892 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.pre_conv.0.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.pre_conv.1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.pre_conv.1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.se_block.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.se_block.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.weight	torch.Size([16, 64, 3, 1])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.weight	torch.Size([16, 64, 1, 3])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.weight	torch.Size([32, 32, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.mix_conv.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.projection.weight	torch.Size([32, 32])	cuda:0	True
+2025-12-23 14:21:50,893 - INFO - encoder_blocks.3.st_attn.temporal_block.fsdh_detail.projection.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.st_attn.temporal_block.fusion_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.st_attn.temporal_block.fusion_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.st_attn.temporal_block.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.st_attn.temporal_block.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.st_attn.proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.st_attn.proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.3.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.4.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.4.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,894 - INFO - encoder_blocks.4.st_attn.node_embeddings	torch.Size([170, 10])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.attn1	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.attn2	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.attn3	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.Linear3.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.Linear3.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.Linear2.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.Linear2.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.Linear1.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.Linear1.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.FC_Q.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.FC_Q.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.FC_K.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,895 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.FC_K.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.FC_V.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.FC_V.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.out_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.attn.out_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.feed_forward.0.weight	torch.Size([128, 64])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.feed_forward.0.bias	torch.Size([128])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.feed_forward.2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.feed_forward.2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,896 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.ln1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,897 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.ln1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,897 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.ln2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,897 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_attn.ln2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,897 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,897 - INFO - encoder_blocks.4.st_attn.temporal_block.trend_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,897 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.pre_conv.0.weight	torch.Size([64, 320, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,897 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.pre_conv.0.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.pre_conv.1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.pre_conv.1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.se_block.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.se_block.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.weight	torch.Size([16, 64, 3, 1])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.weight	torch.Size([16, 64, 1, 3])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,898 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.weight	torch.Size([32, 32, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.mix_conv.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.projection.weight	torch.Size([32, 32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.fsdh_detail.projection.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.fusion_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.fusion_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.temporal_block.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.st_attn.proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,899 - INFO - encoder_blocks.4.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.4.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.4.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.4.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.4.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.5.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.5.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.5.st_attn.node_embeddings	torch.Size([170, 10])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.5.st_attn.attn1	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,900 - INFO - encoder_blocks.5.st_attn.attn2	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.attn3	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.Linear3.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.Linear3.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.Linear2.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.Linear2.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.Linear1.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.Linear1.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,901 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.FC_Q.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.FC_Q.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.FC_K.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.FC_K.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.FC_V.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.FC_V.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.out_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.attn.out_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.feed_forward.0.weight	torch.Size([128, 64])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.feed_forward.0.bias	torch.Size([128])	cuda:0	True
+2025-12-23 14:21:50,902 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.feed_forward.2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.feed_forward.2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.ln1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.ln1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.ln2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_attn.ln2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.trend_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.pre_conv.0.weight	torch.Size([64, 320, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.pre_conv.0.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.pre_conv.1.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.pre_conv.1.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,903 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.se_block.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.se_block.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.weight	torch.Size([16, 64, 3, 1])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.conv_t.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.weight	torch.Size([16, 64, 1, 3])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.conv_s.bias	torch.Size([16])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.weight	torch.Size([32, 32, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.fusion.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.mix_conv.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.projection.weight	torch.Size([32, 32])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fsdh_detail.projection.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,904 - INFO - encoder_blocks.5.st_attn.temporal_block.fusion_proj.weight	torch.Size([32, 64])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.st_attn.temporal_block.fusion_proj.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.st_attn.temporal_block.norm.weight	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.st_attn.temporal_block.norm.bias	torch.Size([32])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.st_attn.proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.st_attn.proj.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - encoder_blocks.5.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-23 14:21:50,905 - INFO - skip_convs.0.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.0.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.1.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.1.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.2.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.2.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.3.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.3.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.4.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.4.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.5.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,906 - INFO - skip_convs.5.bias	torch.Size([256])	cuda:0	True
+2025-12-23 14:21:50,907 - INFO - end_conv1.weight	torch.Size([12, 12, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,907 - INFO - end_conv1.bias	torch.Size([12])	cuda:0	True
+2025-12-23 14:21:50,907 - INFO - end_conv2.weight	torch.Size([1, 256, 1, 1])	cuda:0	True
+2025-12-23 14:21:50,907 - INFO - end_conv2.bias	torch.Size([1])	cuda:0	True
+2025-12-23 14:21:50,907 - INFO - Total parameter numbers: 878983
+2025-12-23 14:21:50,907 - INFO - You select `adamw` optimizer.
+2025-12-23 14:21:52,451 - INFO - You select `cosinelr` lr_scheduler.
+2025-12-23 14:21:52,451 - WARNING - Received none train loss func and will use the loss func defined in the model.
+2025-12-23 14:21:52,452 - INFO - Number of isolated points: 0
+2025-12-23 14:21:52,484 - INFO - Start training ...
+2025-12-23 14:21:52,485 - INFO - num_batches:669
+2025-12-23 14:21:52,786 - INFO - Training: task_level increase from 0 to 1
+2025-12-23 14:21:52,786 - INFO - Current batches_seen is 0
+2025-12-23 14:23:46,266 - INFO - epoch complete!
+2025-12-23 14:23:46,266 - INFO - evaluating now!
+2025-12-23 14:23:58,182 - INFO - Epoch [0/200] (669) train_loss: 241.8597, val_loss: 228.2847, lr: 0.000201, 125.70s
+2025-12-23 14:23:58,273 - INFO - Saved model at 0
+2025-12-23 14:23:58,273 - INFO - Val loss decrease from inf to 228.2847, saving to ./libcity/cache/57242/model_cache/SDGFormer_PeMS08_epoch0.tar
+2025-12-23 14:25:51,576 - INFO - epoch complete!
+2025-12-23 14:25:51,576 - INFO - evaluating now!
+2025-12-23 14:26:03,391 - INFO - Epoch [1/200] (1338) train_loss: 49.3049, val_loss: 195.5150, lr: 0.000401, 125.12s
+2025-12-23 14:26:03,477 - INFO - Saved model at 1
+2025-12-23 14:26:03,477 - INFO - Val loss decrease from 228.2847 to 195.5150, saving to ./libcity/cache/57242/model_cache/SDGFormer_PeMS08_epoch1.tar
+2025-12-23 14:27:56,619 - INFO - epoch complete!
+2025-12-23 14:27:56,619 - INFO - evaluating now!
+2025-12-23 14:28:08,489 - INFO - Epoch [2/200] (2007) train_loss: 36.0248, val_loss: 196.3596, lr: 0.000600, 125.01s
+2025-12-23 14:30:01,696 - INFO - epoch complete!
+2025-12-23 14:30:01,696 - INFO - evaluating now!
+2025-12-23 14:30:13,557 - INFO - Epoch [3/200] (2676) train_loss: 32.8150, val_loss: 196.4705, lr: 0.000800, 125.07s
+2025-12-23 14:30:30,571 - INFO - Training: task_level increase from 1 to 2
+2025-12-23 14:30:30,572 - INFO - Current batches_seen is 2776
+2025-12-23 14:32:07,338 - INFO - epoch complete!
+2025-12-23 14:32:07,339 - INFO - evaluating now!
+2025-12-23 14:32:19,177 - INFO - Epoch [4/200] (3345) train_loss: 33.3856, val_loss: 178.2957, lr: 0.000999, 125.62s
+2025-12-23 14:32:19,272 - INFO - Saved model at 4
+2025-12-23 14:32:19,272 - INFO - Val loss decrease from 195.5150 to 178.2957, saving to ./libcity/cache/57242/model_cache/SDGFormer_PeMS08_epoch4.tar
+2025-12-23 14:34:12,758 - INFO - epoch complete!
+2025-12-23 14:34:12,758 - INFO - evaluating now!
+2025-12-23 14:34:24,701 - INFO - Epoch [5/200] (4014) train_loss: 30.5777, val_loss: 179.9231, lr: 0.000998, 125.43s
+2025-12-23 14:36:18,350 - INFO - epoch complete!
+2025-12-23 14:36:18,350 - INFO - evaluating now!
+2025-12-23 14:36:30,198 - INFO - Epoch [6/200] (4683) train_loss: 29.1559, val_loss: 181.6258, lr: 0.000997, 125.50s
+2025-12-23 14:38:23,929 - INFO - epoch complete!
+2025-12-23 14:38:23,930 - INFO - evaluating now!
+2025-12-23 14:38:35,831 - INFO - Epoch [7/200] (5352) train_loss: 28.6458, val_loss: 182.3604, lr: 0.000996, 125.63s
+2025-12-23 14:39:09,942 - INFO - Training: task_level increase from 2 to 3
+2025-12-23 14:39:09,942 - INFO - Current batches_seen is 5552
+2025-12-23 14:40:29,878 - INFO - epoch complete!
+2025-12-23 14:40:29,878 - INFO - evaluating now!
+2025-12-23 14:40:42,689 - INFO - Epoch [8/200] (6021) train_loss: 29.9097, val_loss: 172.8606, lr: 0.000996, 126.86s
+2025-12-23 14:40:42,866 - INFO - Saved model at 8
+2025-12-23 14:40:42,867 - INFO - Val loss decrease from 178.2957 to 172.8606, saving to ./libcity/cache/57242/model_cache/SDGFormer_PeMS08_epoch8.tar

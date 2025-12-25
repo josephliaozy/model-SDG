@@ -1,0 +1,988 @@
+2025-12-25 11:25:12,229 - INFO - Log directory: ./libcity/log
+2025-12-25 11:25:12,230 - INFO - Begin pipeline, task=traffic_state_pred, model_name=SDGFormer, dataset_name=PeMS08, exp_id=27357
+2025-12-25 11:25:12,230 - INFO - {'task': 'traffic_state_pred', 'model': 'SDGFormer', 'dataset': 'PeMS08', 'saved_model': True, 'train': True, 'local_rank': 0, 'initial_ckpt': None, 'dataset_class': 'SDGFormerDataset', 'input_window': 12, 'output_window': 12, 'train_rate': 0.6, 'eval_rate': 0.2, 'batch_size': 16, 'add_time_in_day': True, 'add_day_in_week': True, 'step_size': 2776, 'max_epoch': 200, 'bidir': True, 'far_mask_delta': 7, 'cluster_method': 'kshape', 'cand_key_days': 21, 'seed': 1, 'type_ln': 'pre', 'set_loss': 'huber', 'huber_delta': 2, 'mode': 'average', 'graph': 1, 'executor': 'SDGFormerExecutor', 'evaluator': 'TrafficStateEvaluator', 'embed_dim': 64, 'skip_dim': 256, 'geo_num_heads': 4, 'sem_num_heads': 2, 't_num_heads': 2, 'mlp_ratio': 4, 'qkv_bias': True, 'drop': 0, 'attn_drop': 0, 'drop_path': 0.3, 's_attn_size': 3, 't_attn_size': 1, 'enc_depth': 6, 'type_short_path': 'hop', 'scaler': 'standard', 'load_external': True, 'normal_external': False, 'ext_scaler': 'none', 'learner': 'adamw', 'learning_rate': 0.001, 'weight_decay': 0.05, 'lr_decay': True, 'lr_scheduler': 'cosinelr', 'lr_eta_min': 0.0001, 'lr_decay_ratio': 0.1, 'lr_warmup_epoch': 5, 'lr_warmup_init': 1e-06, 'clip_grad_norm': True, 'max_grad_norm': 5, 'use_early_stop': True, 'patience': 50, 'task_level': 0, 'use_curriculum_learning': True, 'random_flip': True, 'quan_delta': 0.25, 'dtw_delta': 5, 'cache_dataset': True, 'num_workers': 0, 'pad_with_last_sample': True, 'lape_dim': 8, 'gpu': True, 'gpu_id': 0, 'train_loss': 'none', 'epoch': 0, 'lr_epsilon': 1e-08, 'lr_beta1': 0.9, 'lr_beta2': 0.999, 'lr_alpha': 0.99, 'lr_momentum': 0, 'steps': [5, 20, 40, 70], 'lr_T_max': 30, 'lr_patience': 10, 'lr_threshold': 0.0001, 'log_level': 'INFO', 'log_every': 1, 'load_best_epoch': True, 'hyper_tune': False, 'grad_accmu_steps': 1, 'metrics': ['MAE', 'MAPE', 'RMSE', 'masked_MAE', 'masked_MAPE', 'masked_RMSE'], 'save_modes': ['csv'], 'geo': {'including_types': ['Point'], 'Point': {}}, 'rel': {'including_types': ['geo'], 'geo': {'cost': 'num'}}, 'dyna': {'including_types': ['state'], 'state': {'entity_id': 'geo_id', 'traffic_flow': 'num', 'traffic_occupancy': 'num', 'traffic_speed': 'num'}}, 'data_col': ['traffic_flow'], 'weight_col': 'cost', 'data_files': ['PeMS08'], 'geo_file': 'PeMS08', 'rel_file': 'PeMS08', 'output_dim': 1, 'time_intervals': 300, 'init_weight_inf_or_zero': 'zero', 'set_weight_link_or_dist': 'link', 'calculate_weight_adj': False, 'weight_adj_epsilon': 0.1, 'distributed': False, 'device': device(type='cuda', index=0), 'exp_id': 27357}
+2025-12-25 11:25:13,553 - INFO - Loaded file PeMS08.geo, num_nodes=170
+2025-12-25 11:25:13,555 - INFO - set_weight_link_or_dist: link
+2025-12-25 11:25:13,556 - INFO - init_weight_inf_or_zero: zero
+2025-12-25 11:25:13,557 - INFO - Loaded file PeMS08.rel, shape=(170, 170)
+2025-12-25 11:25:13,559 - INFO - Max adj_mx value = 1.0
+2025-12-25 11:25:31,689 - INFO - Loading file PeMS08.dyna
+2025-12-25 11:25:33,485 - INFO - Loaded file PeMS08.dyna, shape=(17856, 170, 1)
+2025-12-25 11:25:33,502 - INFO - Load DTW matrix from ./libcity/cache/dataset_cache/dtw_PeMS08.npy
+2025-12-25 11:25:33,504 - INFO - Loading ./libcity/cache/dataset_cache/sdgformer_point_based_PeMS08_12_12_0.6_1_0.2_standard_16_True_True_True_True_traffic_flow.npz
+2025-12-25 11:25:41,442 - INFO - train	x: (10700, 12, 170, 10), y: (10700, 12, 170, 10)
+2025-12-25 11:25:41,447 - INFO - eval	x: (3566, 12, 170, 10), y: (3566, 12, 170, 10)
+2025-12-25 11:25:41,447 - INFO - test	x: (3567, 12, 170, 10), y: (3567, 12, 170, 10)
+2025-12-25 11:25:41,795 - INFO - StandardScaler mean: 229.8431355598314, std: 145.62553066568907
+2025-12-25 11:25:41,796 - INFO - NoneScaler
+2025-12-25 11:25:47,896 - INFO - Loaded file ./libcity/cache/dataset_cache/pattern_keys_kshape_PeMS08_21_3_16_5.npy
+2025-12-25 11:25:49,158 - INFO - SDGFormer(
+  (enc_embed_layer): DataEmbedding(
+    (value_embedding): TokenEmbedding(
+      (token_embed): Linear(in_features=1, out_features=64, bias=True)
+      (norm): Identity()
+    )
+    (value_embedding1): TokenEmbedding(
+      (token_embed): Linear(in_features=1, out_features=64, bias=True)
+      (norm): Identity()
+    )
+    (position_encoding): PositionalEncoding()
+    (daytime_embedding): Embedding(1440, 64)
+    (weekday_embedding): Embedding(7, 64)
+    (spatial_embedding): LaplacianPE(
+      (embedding_lap_pos_enc): Linear(in_features=8, out_features=64, bias=True)
+    )
+    (dropout): Dropout(p=0, inplace=False)
+  )
+  (encoder_blocks): ModuleList(
+    (0): STEncoderBlock(
+      (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (st_attn): STEncoder(
+        (spatial_block): StaticAdaptiveGraph(
+          (input_proj): Linear(in_features=64, out_features=64, bias=True)
+          (output_proj): Linear(in_features=64, out_features=64, bias=True)
+          (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+          (act): GELU(approximate='none')
+        )
+        (temporal_block): ID_TFT_Block(
+          (input_proj): Linear(in_features=64, out_features=64, bias=True)
+          (norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+          (freq_branch): AdaptiveFrequency1D(
+            (gate): Sequential(
+              (0): Linear(in_features=7, out_features=3, bias=True)
+              (1): LayerNorm((3,), eps=1e-05, elementwise_affine=True)
+              (2): ReLU()
+              (3): Linear(in_features=3, out_features=7, bias=True)
+              (4): Sigmoid()
+            )
+          )
+          (time_branch): InceptionDiff1D(
+            (bottleneck): Conv1d(64, 64, kernel_size=(1,), stride=(1,))
+            (conv3): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(3,), stride=(1,), padding=(1,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (conv5): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(5,), stride=(1,), padding=(2,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (conv7): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(7,), stride=(1,), padding=(3,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (conv_diff): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(3,), stride=(1,), padding=(1,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (se): SEBlock1D(
+              (avg_pool): AdaptiveAvgPool1d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=64, out_features=16, bias=False)
+                (1): ReLU(inplace=True)
+                (2): Linear(in_features=16, out_features=64, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (fusion): Conv1d(64, 64, kernel_size=(1,), stride=(1,))
+            (norm): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+          (gate_fusion): Sequential(
+            (0): Conv1d(128, 64, kernel_size=(1,), stride=(1,))
+            (1): Sigmoid()
+          )
+          (ffn): EnhancedMixFFN(
+            (fc1): Linear(in_features=64, out_features=256, bias=True)
+            (dw_conv): Conv1d(256, 256, kernel_size=(3,), stride=(1,), padding=(1,), groups=256)
+            (fc2): Linear(in_features=128, out_features=64, bias=True)
+            (dropout): Dropout(p=0.1, inplace=False)
+            (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (proj_drop): Dropout(p=0, inplace=False)
+      )
+      (drop_path): Identity()
+      (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=64, out_features=256, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=256, out_features=64, bias=True)
+        (drop): Dropout(p=0, inplace=False)
+      )
+    )
+    (1-5): 5 x STEncoderBlock(
+      (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (st_attn): STEncoder(
+        (spatial_block): StaticAdaptiveGraph(
+          (input_proj): Linear(in_features=64, out_features=64, bias=True)
+          (output_proj): Linear(in_features=64, out_features=64, bias=True)
+          (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+          (act): GELU(approximate='none')
+        )
+        (temporal_block): ID_TFT_Block(
+          (input_proj): Linear(in_features=64, out_features=64, bias=True)
+          (norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+          (freq_branch): AdaptiveFrequency1D(
+            (gate): Sequential(
+              (0): Linear(in_features=7, out_features=3, bias=True)
+              (1): LayerNorm((3,), eps=1e-05, elementwise_affine=True)
+              (2): ReLU()
+              (3): Linear(in_features=3, out_features=7, bias=True)
+              (4): Sigmoid()
+            )
+          )
+          (time_branch): InceptionDiff1D(
+            (bottleneck): Conv1d(64, 64, kernel_size=(1,), stride=(1,))
+            (conv3): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(3,), stride=(1,), padding=(1,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (conv5): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(5,), stride=(1,), padding=(2,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (conv7): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(7,), stride=(1,), padding=(3,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (conv_diff): Sequential(
+              (0): Conv1d(64, 16, kernel_size=(3,), stride=(1,), padding=(1,))
+              (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): GELU(approximate='none')
+            )
+            (se): SEBlock1D(
+              (avg_pool): AdaptiveAvgPool1d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=64, out_features=16, bias=False)
+                (1): ReLU(inplace=True)
+                (2): Linear(in_features=16, out_features=64, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (fusion): Conv1d(64, 64, kernel_size=(1,), stride=(1,))
+            (norm): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+          (gate_fusion): Sequential(
+            (0): Conv1d(128, 64, kernel_size=(1,), stride=(1,))
+            (1): Sigmoid()
+          )
+          (ffn): EnhancedMixFFN(
+            (fc1): Linear(in_features=64, out_features=256, bias=True)
+            (dw_conv): Conv1d(256, 256, kernel_size=(3,), stride=(1,), padding=(1,), groups=256)
+            (fc2): Linear(in_features=128, out_features=64, bias=True)
+            (dropout): Dropout(p=0.1, inplace=False)
+            (norm): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (proj_drop): Dropout(p=0, inplace=False)
+      )
+      (drop_path): DropPath()
+      (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=64, out_features=256, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=256, out_features=64, bias=True)
+        (drop): Dropout(p=0, inplace=False)
+      )
+    )
+  )
+  (skip_convs): ModuleList(
+    (0-5): 6 x Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+  )
+  (end_conv1): Conv2d(12, 12, kernel_size=(1, 1), stride=(1, 1))
+  (end_conv2): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+)
+2025-12-25 11:25:49,163 - INFO - enc_embed_layer.value_embedding.token_embed.weight	torch.Size([64, 1])	cuda:0	True
+2025-12-25 11:25:49,163 - INFO - enc_embed_layer.value_embedding.token_embed.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,163 - INFO - enc_embed_layer.value_embedding1.token_embed.weight	torch.Size([64, 1])	cuda:0	True
+2025-12-25 11:25:49,165 - INFO - enc_embed_layer.value_embedding1.token_embed.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,165 - INFO - enc_embed_layer.daytime_embedding.weight	torch.Size([1440, 64])	cuda:0	True
+2025-12-25 11:25:49,165 - INFO - enc_embed_layer.weekday_embedding.weight	torch.Size([7, 64])	cuda:0	True
+2025-12-25 11:25:49,166 - INFO - enc_embed_layer.spatial_embedding.embedding_lap_pos_enc.weight	torch.Size([64, 8])	cuda:0	True
+2025-12-25 11:25:49,166 - INFO - enc_embed_layer.spatial_embedding.embedding_lap_pos_enc.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,166 - INFO - encoder_blocks.0.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,166 - INFO - encoder_blocks.0.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,166 - INFO - encoder_blocks.0.st_attn.spatial_block.nodevec1	torch.Size([170, 10])	cuda:0	True
+2025-12-25 11:25:49,167 - INFO - encoder_blocks.0.st_attn.spatial_block.nodevec2	torch.Size([10, 170])	cuda:0	True
+2025-12-25 11:25:49,167 - INFO - encoder_blocks.0.st_attn.spatial_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,167 - INFO - encoder_blocks.0.st_attn.spatial_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,167 - INFO - encoder_blocks.0.st_attn.spatial_block.output_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,167 - INFO - encoder_blocks.0.st_attn.spatial_block.output_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,168 - INFO - encoder_blocks.0.st_attn.spatial_block.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,168 - INFO - encoder_blocks.0.st_attn.spatial_block.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,168 - INFO - encoder_blocks.0.st_attn.temporal_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,168 - INFO - encoder_blocks.0.st_attn.temporal_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,168 - INFO - encoder_blocks.0.st_attn.temporal_block.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,168 - INFO - encoder_blocks.0.st_attn.temporal_block.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,169 - INFO - encoder_blocks.0.st_attn.temporal_block.freq_branch.complex_weight	torch.Size([64, 7, 2])	cuda:0	True
+2025-12-25 11:25:49,169 - INFO - encoder_blocks.0.st_attn.temporal_block.freq_branch.gate.0.weight	torch.Size([3, 7])	cuda:0	True
+2025-12-25 11:25:49,169 - INFO - encoder_blocks.0.st_attn.temporal_block.freq_branch.gate.0.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,169 - INFO - encoder_blocks.0.st_attn.temporal_block.freq_branch.gate.1.weight	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,169 - INFO - encoder_blocks.0.st_attn.temporal_block.freq_branch.gate.1.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,169 - INFO - encoder_blocks.0.st_attn.temporal_block.freq_branch.gate.3.weight	torch.Size([7, 3])	cuda:0	True
+2025-12-25 11:25:49,169 - INFO - encoder_blocks.0.st_attn.temporal_block.freq_branch.gate.3.bias	torch.Size([7])	cuda:0	True
+2025-12-25 11:25:49,170 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.bottleneck.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,170 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.bottleneck.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,170 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv3.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,170 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv3.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,170 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv3.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,170 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv3.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv5.0.weight	torch.Size([16, 64, 5])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv5.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv5.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv5.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv7.0.weight	torch.Size([16, 64, 7])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv7.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv7.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,171 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv7.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,176 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv_diff.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,176 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv_diff.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,177 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv_diff.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,177 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.conv_diff.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,177 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.se.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-25 11:25:49,177 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.se.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-25 11:25:49,177 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.fusion.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,177 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.fusion.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,177 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,178 - INFO - encoder_blocks.0.st_attn.temporal_block.time_branch.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,178 - INFO - encoder_blocks.0.st_attn.temporal_block.gate_fusion.0.weight	torch.Size([64, 128, 1])	cuda:0	True
+2025-12-25 11:25:49,178 - INFO - encoder_blocks.0.st_attn.temporal_block.gate_fusion.0.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,179 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,179 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,179 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.dw_conv.weight	torch.Size([256, 1, 3])	cuda:0	True
+2025-12-25 11:25:49,179 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.dw_conv.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,180 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.fc2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-25 11:25:49,180 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,180 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,180 - INFO - encoder_blocks.0.st_attn.temporal_block.ffn.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,180 - INFO - encoder_blocks.0.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,180 - INFO - encoder_blocks.0.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,180 - INFO - encoder_blocks.0.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,181 - INFO - encoder_blocks.0.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,181 - INFO - encoder_blocks.0.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-25 11:25:49,181 - INFO - encoder_blocks.0.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,181 - INFO - encoder_blocks.1.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,181 - INFO - encoder_blocks.1.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,181 - INFO - encoder_blocks.1.st_attn.spatial_block.nodevec1	torch.Size([170, 10])	cuda:0	True
+2025-12-25 11:25:49,181 - INFO - encoder_blocks.1.st_attn.spatial_block.nodevec2	torch.Size([10, 170])	cuda:0	True
+2025-12-25 11:25:49,182 - INFO - encoder_blocks.1.st_attn.spatial_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,182 - INFO - encoder_blocks.1.st_attn.spatial_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,182 - INFO - encoder_blocks.1.st_attn.spatial_block.output_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,184 - INFO - encoder_blocks.1.st_attn.spatial_block.output_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,184 - INFO - encoder_blocks.1.st_attn.spatial_block.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,184 - INFO - encoder_blocks.1.st_attn.spatial_block.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.freq_branch.complex_weight	torch.Size([64, 7, 2])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.freq_branch.gate.0.weight	torch.Size([3, 7])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.freq_branch.gate.0.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,185 - INFO - encoder_blocks.1.st_attn.temporal_block.freq_branch.gate.1.weight	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,186 - INFO - encoder_blocks.1.st_attn.temporal_block.freq_branch.gate.1.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,186 - INFO - encoder_blocks.1.st_attn.temporal_block.freq_branch.gate.3.weight	torch.Size([7, 3])	cuda:0	True
+2025-12-25 11:25:49,186 - INFO - encoder_blocks.1.st_attn.temporal_block.freq_branch.gate.3.bias	torch.Size([7])	cuda:0	True
+2025-12-25 11:25:49,186 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.bottleneck.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,186 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.bottleneck.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,186 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv3.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,186 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv3.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv3.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv3.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv5.0.weight	torch.Size([16, 64, 5])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv5.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv5.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv5.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv7.0.weight	torch.Size([16, 64, 7])	cuda:0	True
+2025-12-25 11:25:49,187 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv7.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,188 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv7.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,188 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv7.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,188 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv_diff.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,188 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv_diff.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,193 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv_diff.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,193 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.conv_diff.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,193 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.se.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-25 11:25:49,193 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.se.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-25 11:25:49,194 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.fusion.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,194 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.fusion.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,194 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,194 - INFO - encoder_blocks.1.st_attn.temporal_block.time_branch.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,194 - INFO - encoder_blocks.1.st_attn.temporal_block.gate_fusion.0.weight	torch.Size([64, 128, 1])	cuda:0	True
+2025-12-25 11:25:49,194 - INFO - encoder_blocks.1.st_attn.temporal_block.gate_fusion.0.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,195 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,195 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,195 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.dw_conv.weight	torch.Size([256, 1, 3])	cuda:0	True
+2025-12-25 11:25:49,195 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.dw_conv.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,195 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.fc2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-25 11:25:49,195 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,195 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,196 - INFO - encoder_blocks.1.st_attn.temporal_block.ffn.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,196 - INFO - encoder_blocks.1.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,196 - INFO - encoder_blocks.1.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,197 - INFO - encoder_blocks.1.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,197 - INFO - encoder_blocks.1.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,197 - INFO - encoder_blocks.1.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-25 11:25:49,198 - INFO - encoder_blocks.1.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,198 - INFO - encoder_blocks.2.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,198 - INFO - encoder_blocks.2.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,198 - INFO - encoder_blocks.2.st_attn.spatial_block.nodevec1	torch.Size([170, 10])	cuda:0	True
+2025-12-25 11:25:49,199 - INFO - encoder_blocks.2.st_attn.spatial_block.nodevec2	torch.Size([10, 170])	cuda:0	True
+2025-12-25 11:25:49,199 - INFO - encoder_blocks.2.st_attn.spatial_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,199 - INFO - encoder_blocks.2.st_attn.spatial_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,199 - INFO - encoder_blocks.2.st_attn.spatial_block.output_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,199 - INFO - encoder_blocks.2.st_attn.spatial_block.output_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,199 - INFO - encoder_blocks.2.st_attn.spatial_block.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,199 - INFO - encoder_blocks.2.st_attn.spatial_block.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,200 - INFO - encoder_blocks.2.st_attn.temporal_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,200 - INFO - encoder_blocks.2.st_attn.temporal_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,200 - INFO - encoder_blocks.2.st_attn.temporal_block.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,200 - INFO - encoder_blocks.2.st_attn.temporal_block.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,200 - INFO - encoder_blocks.2.st_attn.temporal_block.freq_branch.complex_weight	torch.Size([64, 7, 2])	cuda:0	True
+2025-12-25 11:25:49,200 - INFO - encoder_blocks.2.st_attn.temporal_block.freq_branch.gate.0.weight	torch.Size([3, 7])	cuda:0	True
+2025-12-25 11:25:49,200 - INFO - encoder_blocks.2.st_attn.temporal_block.freq_branch.gate.0.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,201 - INFO - encoder_blocks.2.st_attn.temporal_block.freq_branch.gate.1.weight	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,201 - INFO - encoder_blocks.2.st_attn.temporal_block.freq_branch.gate.1.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,201 - INFO - encoder_blocks.2.st_attn.temporal_block.freq_branch.gate.3.weight	torch.Size([7, 3])	cuda:0	True
+2025-12-25 11:25:49,201 - INFO - encoder_blocks.2.st_attn.temporal_block.freq_branch.gate.3.bias	torch.Size([7])	cuda:0	True
+2025-12-25 11:25:49,201 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.bottleneck.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,201 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.bottleneck.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,201 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv3.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,202 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv3.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,202 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv3.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,202 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv3.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,202 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv5.0.weight	torch.Size([16, 64, 5])	cuda:0	True
+2025-12-25 11:25:49,202 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv5.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,202 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv5.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,203 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv5.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,204 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv7.0.weight	torch.Size([16, 64, 7])	cuda:0	True
+2025-12-25 11:25:49,204 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv7.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,204 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv7.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,204 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv7.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,204 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv_diff.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,204 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv_diff.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,204 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv_diff.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,205 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.conv_diff.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,205 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.se.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-25 11:25:49,205 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.se.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-25 11:25:49,205 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.fusion.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,205 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.fusion.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,205 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,205 - INFO - encoder_blocks.2.st_attn.temporal_block.time_branch.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.gate_fusion.0.weight	torch.Size([64, 128, 1])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.gate_fusion.0.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.dw_conv.weight	torch.Size([256, 1, 3])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.dw_conv.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.fc2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-25 11:25:49,206 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,207 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,207 - INFO - encoder_blocks.2.st_attn.temporal_block.ffn.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,207 - INFO - encoder_blocks.2.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,207 - INFO - encoder_blocks.2.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,207 - INFO - encoder_blocks.2.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,207 - INFO - encoder_blocks.2.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,207 - INFO - encoder_blocks.2.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-25 11:25:49,208 - INFO - encoder_blocks.2.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,208 - INFO - encoder_blocks.3.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,215 - INFO - encoder_blocks.3.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,215 - INFO - encoder_blocks.3.st_attn.spatial_block.nodevec1	torch.Size([170, 10])	cuda:0	True
+2025-12-25 11:25:49,215 - INFO - encoder_blocks.3.st_attn.spatial_block.nodevec2	torch.Size([10, 170])	cuda:0	True
+2025-12-25 11:25:49,216 - INFO - encoder_blocks.3.st_attn.spatial_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,216 - INFO - encoder_blocks.3.st_attn.spatial_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,216 - INFO - encoder_blocks.3.st_attn.spatial_block.output_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,217 - INFO - encoder_blocks.3.st_attn.spatial_block.output_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,217 - INFO - encoder_blocks.3.st_attn.spatial_block.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,217 - INFO - encoder_blocks.3.st_attn.spatial_block.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,217 - INFO - encoder_blocks.3.st_attn.temporal_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,218 - INFO - encoder_blocks.3.st_attn.temporal_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,218 - INFO - encoder_blocks.3.st_attn.temporal_block.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,218 - INFO - encoder_blocks.3.st_attn.temporal_block.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,218 - INFO - encoder_blocks.3.st_attn.temporal_block.freq_branch.complex_weight	torch.Size([64, 7, 2])	cuda:0	True
+2025-12-25 11:25:49,219 - INFO - encoder_blocks.3.st_attn.temporal_block.freq_branch.gate.0.weight	torch.Size([3, 7])	cuda:0	True
+2025-12-25 11:25:49,219 - INFO - encoder_blocks.3.st_attn.temporal_block.freq_branch.gate.0.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,219 - INFO - encoder_blocks.3.st_attn.temporal_block.freq_branch.gate.1.weight	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,220 - INFO - encoder_blocks.3.st_attn.temporal_block.freq_branch.gate.1.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,220 - INFO - encoder_blocks.3.st_attn.temporal_block.freq_branch.gate.3.weight	torch.Size([7, 3])	cuda:0	True
+2025-12-25 11:25:49,220 - INFO - encoder_blocks.3.st_attn.temporal_block.freq_branch.gate.3.bias	torch.Size([7])	cuda:0	True
+2025-12-25 11:25:49,221 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.bottleneck.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,221 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.bottleneck.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,221 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv3.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,221 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv3.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,222 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv3.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,222 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv3.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,222 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv5.0.weight	torch.Size([16, 64, 5])	cuda:0	True
+2025-12-25 11:25:49,222 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv5.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,223 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv5.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,223 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv5.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,223 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv7.0.weight	torch.Size([16, 64, 7])	cuda:0	True
+2025-12-25 11:25:49,224 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv7.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,224 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv7.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,224 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv7.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,225 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv_diff.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,225 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv_diff.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,225 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv_diff.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,227 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.conv_diff.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,227 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.se.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-25 11:25:49,227 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.se.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-25 11:25:49,227 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.fusion.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,227 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.fusion.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,227 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,228 - INFO - encoder_blocks.3.st_attn.temporal_block.time_branch.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,228 - INFO - encoder_blocks.3.st_attn.temporal_block.gate_fusion.0.weight	torch.Size([64, 128, 1])	cuda:0	True
+2025-12-25 11:25:49,228 - INFO - encoder_blocks.3.st_attn.temporal_block.gate_fusion.0.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,228 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,228 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,228 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.dw_conv.weight	torch.Size([256, 1, 3])	cuda:0	True
+2025-12-25 11:25:49,228 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.dw_conv.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,229 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.fc2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-25 11:25:49,229 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,229 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,230 - INFO - encoder_blocks.3.st_attn.temporal_block.ffn.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,230 - INFO - encoder_blocks.3.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,230 - INFO - encoder_blocks.3.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,230 - INFO - encoder_blocks.3.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,231 - INFO - encoder_blocks.3.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,231 - INFO - encoder_blocks.3.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-25 11:25:49,231 - INFO - encoder_blocks.3.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,231 - INFO - encoder_blocks.4.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,232 - INFO - encoder_blocks.4.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,232 - INFO - encoder_blocks.4.st_attn.spatial_block.nodevec1	torch.Size([170, 10])	cuda:0	True
+2025-12-25 11:25:49,232 - INFO - encoder_blocks.4.st_attn.spatial_block.nodevec2	torch.Size([10, 170])	cuda:0	True
+2025-12-25 11:25:49,233 - INFO - encoder_blocks.4.st_attn.spatial_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,233 - INFO - encoder_blocks.4.st_attn.spatial_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,233 - INFO - encoder_blocks.4.st_attn.spatial_block.output_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,233 - INFO - encoder_blocks.4.st_attn.spatial_block.output_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,234 - INFO - encoder_blocks.4.st_attn.spatial_block.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,234 - INFO - encoder_blocks.4.st_attn.spatial_block.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,234 - INFO - encoder_blocks.4.st_attn.temporal_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,235 - INFO - encoder_blocks.4.st_attn.temporal_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,235 - INFO - encoder_blocks.4.st_attn.temporal_block.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,235 - INFO - encoder_blocks.4.st_attn.temporal_block.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,235 - INFO - encoder_blocks.4.st_attn.temporal_block.freq_branch.complex_weight	torch.Size([64, 7, 2])	cuda:0	True
+2025-12-25 11:25:49,236 - INFO - encoder_blocks.4.st_attn.temporal_block.freq_branch.gate.0.weight	torch.Size([3, 7])	cuda:0	True
+2025-12-25 11:25:49,236 - INFO - encoder_blocks.4.st_attn.temporal_block.freq_branch.gate.0.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,236 - INFO - encoder_blocks.4.st_attn.temporal_block.freq_branch.gate.1.weight	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,236 - INFO - encoder_blocks.4.st_attn.temporal_block.freq_branch.gate.1.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,237 - INFO - encoder_blocks.4.st_attn.temporal_block.freq_branch.gate.3.weight	torch.Size([7, 3])	cuda:0	True
+2025-12-25 11:25:49,237 - INFO - encoder_blocks.4.st_attn.temporal_block.freq_branch.gate.3.bias	torch.Size([7])	cuda:0	True
+2025-12-25 11:25:49,237 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.bottleneck.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,238 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.bottleneck.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,238 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv3.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,238 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv3.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,238 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv3.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,239 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv3.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,239 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv5.0.weight	torch.Size([16, 64, 5])	cuda:0	True
+2025-12-25 11:25:49,239 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv5.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,239 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv5.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,240 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv5.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,240 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv7.0.weight	torch.Size([16, 64, 7])	cuda:0	True
+2025-12-25 11:25:49,241 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv7.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,241 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv7.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,241 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv7.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,242 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv_diff.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,242 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv_diff.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,242 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv_diff.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,243 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.conv_diff.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,243 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.se.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-25 11:25:49,243 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.se.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-25 11:25:49,244 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.fusion.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,244 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.fusion.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,244 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,244 - INFO - encoder_blocks.4.st_attn.temporal_block.time_branch.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,245 - INFO - encoder_blocks.4.st_attn.temporal_block.gate_fusion.0.weight	torch.Size([64, 128, 1])	cuda:0	True
+2025-12-25 11:25:49,245 - INFO - encoder_blocks.4.st_attn.temporal_block.gate_fusion.0.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,245 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,245 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,246 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.dw_conv.weight	torch.Size([256, 1, 3])	cuda:0	True
+2025-12-25 11:25:49,246 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.dw_conv.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,246 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.fc2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-25 11:25:49,246 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,247 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,247 - INFO - encoder_blocks.4.st_attn.temporal_block.ffn.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,247 - INFO - encoder_blocks.4.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,248 - INFO - encoder_blocks.4.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,248 - INFO - encoder_blocks.4.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,248 - INFO - encoder_blocks.4.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,248 - INFO - encoder_blocks.4.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-25 11:25:49,249 - INFO - encoder_blocks.4.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,249 - INFO - encoder_blocks.5.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,249 - INFO - encoder_blocks.5.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,250 - INFO - encoder_blocks.5.st_attn.spatial_block.nodevec1	torch.Size([170, 10])	cuda:0	True
+2025-12-25 11:25:49,250 - INFO - encoder_blocks.5.st_attn.spatial_block.nodevec2	torch.Size([10, 170])	cuda:0	True
+2025-12-25 11:25:49,250 - INFO - encoder_blocks.5.st_attn.spatial_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,250 - INFO - encoder_blocks.5.st_attn.spatial_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,251 - INFO - encoder_blocks.5.st_attn.spatial_block.output_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,251 - INFO - encoder_blocks.5.st_attn.spatial_block.output_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,251 - INFO - encoder_blocks.5.st_attn.spatial_block.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,251 - INFO - encoder_blocks.5.st_attn.spatial_block.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,252 - INFO - encoder_blocks.5.st_attn.temporal_block.input_proj.weight	torch.Size([64, 64])	cuda:0	True
+2025-12-25 11:25:49,252 - INFO - encoder_blocks.5.st_attn.temporal_block.input_proj.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,252 - INFO - encoder_blocks.5.st_attn.temporal_block.norm1.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,252 - INFO - encoder_blocks.5.st_attn.temporal_block.norm1.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,253 - INFO - encoder_blocks.5.st_attn.temporal_block.freq_branch.complex_weight	torch.Size([64, 7, 2])	cuda:0	True
+2025-12-25 11:25:49,253 - INFO - encoder_blocks.5.st_attn.temporal_block.freq_branch.gate.0.weight	torch.Size([3, 7])	cuda:0	True
+2025-12-25 11:25:49,253 - INFO - encoder_blocks.5.st_attn.temporal_block.freq_branch.gate.0.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,254 - INFO - encoder_blocks.5.st_attn.temporal_block.freq_branch.gate.1.weight	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,254 - INFO - encoder_blocks.5.st_attn.temporal_block.freq_branch.gate.1.bias	torch.Size([3])	cuda:0	True
+2025-12-25 11:25:49,254 - INFO - encoder_blocks.5.st_attn.temporal_block.freq_branch.gate.3.weight	torch.Size([7, 3])	cuda:0	True
+2025-12-25 11:25:49,254 - INFO - encoder_blocks.5.st_attn.temporal_block.freq_branch.gate.3.bias	torch.Size([7])	cuda:0	True
+2025-12-25 11:25:49,255 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.bottleneck.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,255 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.bottleneck.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,255 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv3.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,255 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv3.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,256 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv3.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,256 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv3.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,256 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv5.0.weight	torch.Size([16, 64, 5])	cuda:0	True
+2025-12-25 11:25:49,256 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv5.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,257 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv5.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,258 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv5.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,258 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv7.0.weight	torch.Size([16, 64, 7])	cuda:0	True
+2025-12-25 11:25:49,258 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv7.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,258 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv7.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,258 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv7.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,258 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv_diff.0.weight	torch.Size([16, 64, 3])	cuda:0	True
+2025-12-25 11:25:49,259 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv_diff.0.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,259 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv_diff.1.weight	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,259 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.conv_diff.1.bias	torch.Size([16])	cuda:0	True
+2025-12-25 11:25:49,259 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.se.fc.0.weight	torch.Size([16, 64])	cuda:0	True
+2025-12-25 11:25:49,259 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.se.fc.2.weight	torch.Size([64, 16])	cuda:0	True
+2025-12-25 11:25:49,259 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.fusion.weight	torch.Size([64, 64, 1])	cuda:0	True
+2025-12-25 11:25:49,259 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.fusion.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,260 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,260 - INFO - encoder_blocks.5.st_attn.temporal_block.time_branch.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,260 - INFO - encoder_blocks.5.st_attn.temporal_block.gate_fusion.0.weight	torch.Size([64, 128, 1])	cuda:0	True
+2025-12-25 11:25:49,260 - INFO - encoder_blocks.5.st_attn.temporal_block.gate_fusion.0.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,260 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,260 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,260 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.dw_conv.weight	torch.Size([256, 1, 3])	cuda:0	True
+2025-12-25 11:25:49,261 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.dw_conv.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,261 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.fc2.weight	torch.Size([64, 128])	cuda:0	True
+2025-12-25 11:25:49,262 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,262 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.norm.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,262 - INFO - encoder_blocks.5.st_attn.temporal_block.ffn.norm.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,262 - INFO - encoder_blocks.5.norm2.weight	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,263 - INFO - encoder_blocks.5.norm2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,263 - INFO - encoder_blocks.5.mlp.fc1.weight	torch.Size([256, 64])	cuda:0	True
+2025-12-25 11:25:49,263 - INFO - encoder_blocks.5.mlp.fc1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,264 - INFO - encoder_blocks.5.mlp.fc2.weight	torch.Size([64, 256])	cuda:0	True
+2025-12-25 11:25:49,264 - INFO - encoder_blocks.5.mlp.fc2.bias	torch.Size([64])	cuda:0	True
+2025-12-25 11:25:49,264 - INFO - skip_convs.0.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,265 - INFO - skip_convs.0.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,265 - INFO - skip_convs.1.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,265 - INFO - skip_convs.1.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,265 - INFO - skip_convs.2.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,266 - INFO - skip_convs.2.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,266 - INFO - skip_convs.3.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,266 - INFO - skip_convs.3.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,266 - INFO - skip_convs.4.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,267 - INFO - skip_convs.4.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,267 - INFO - skip_convs.5.weight	torch.Size([256, 64, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,267 - INFO - skip_convs.5.bias	torch.Size([256])	cuda:0	True
+2025-12-25 11:25:49,268 - INFO - end_conv1.weight	torch.Size([12, 12, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,268 - INFO - end_conv1.bias	torch.Size([12])	cuda:0	True
+2025-12-25 11:25:49,268 - INFO - end_conv2.weight	torch.Size([1, 256, 1, 1])	cuda:0	True
+2025-12-25 11:25:49,268 - INFO - end_conv2.bias	torch.Size([1])	cuda:0	True
+2025-12-25 11:25:49,270 - INFO - Total parameter numbers: 876841
+2025-12-25 11:25:49,270 - INFO - You select `adamw` optimizer.
+2025-12-25 11:25:52,558 - INFO - You select `cosinelr` lr_scheduler.
+2025-12-25 11:25:52,559 - WARNING - Received none train loss func and will use the loss func defined in the model.
+2025-12-25 11:25:52,560 - INFO - Number of isolated points: 0
+2025-12-25 11:25:52,655 - INFO - Start training ...
+2025-12-25 11:25:52,656 - INFO - num_batches:669
+2025-12-25 11:25:53,714 - INFO - Training: task_level increase from 0 to 1
+2025-12-25 11:25:53,714 - INFO - Current batches_seen is 0
+2025-12-25 11:28:01,297 - INFO - epoch complete!
+2025-12-25 11:28:01,297 - INFO - evaluating now!
+2025-12-25 11:28:17,671 - INFO - Epoch [0/200] (669) train_loss: 270.4693, val_loss: 236.3651, lr: 0.000201, 145.01s
+2025-12-25 11:28:17,772 - INFO - Saved model at 0
+2025-12-25 11:28:17,772 - INFO - Val loss decrease from inf to 236.3651, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch0.tar
+2025-12-25 11:30:22,385 - INFO - epoch complete!
+2025-12-25 11:30:22,385 - INFO - evaluating now!
+2025-12-25 11:30:38,668 - INFO - Epoch [1/200] (1338) train_loss: 62.5789, val_loss: 181.4546, lr: 0.000401, 140.90s
+2025-12-25 11:30:38,758 - INFO - Saved model at 1
+2025-12-25 11:30:38,759 - INFO - Val loss decrease from 236.3651 to 181.4546, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch1.tar
+2025-12-25 11:32:43,114 - INFO - epoch complete!
+2025-12-25 11:32:43,115 - INFO - evaluating now!
+2025-12-25 11:32:59,494 - INFO - Epoch [2/200] (2007) train_loss: 41.1348, val_loss: 179.2192, lr: 0.000600, 140.73s
+2025-12-25 11:32:59,590 - INFO - Saved model at 2
+2025-12-25 11:32:59,590 - INFO - Val loss decrease from 181.4546 to 179.2192, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch2.tar
+2025-12-25 11:35:04,049 - INFO - epoch complete!
+2025-12-25 11:35:04,049 - INFO - evaluating now!
+2025-12-25 11:35:20,303 - INFO - Epoch [3/200] (2676) train_loss: 34.1066, val_loss: 174.8054, lr: 0.000800, 140.71s
+2025-12-25 11:35:20,397 - INFO - Saved model at 3
+2025-12-25 11:35:20,398 - INFO - Val loss decrease from 179.2192 to 174.8054, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch3.tar
+2025-12-25 11:35:38,996 - INFO - Training: task_level increase from 1 to 2
+2025-12-25 11:35:38,996 - INFO - Current batches_seen is 2776
+2025-12-25 11:37:28,347 - INFO - epoch complete!
+2025-12-25 11:37:28,347 - INFO - evaluating now!
+2025-12-25 11:37:45,194 - INFO - Epoch [4/200] (3345) train_loss: 41.2210, val_loss: 159.4038, lr: 0.000999, 144.79s
+2025-12-25 11:37:45,349 - INFO - Saved model at 4
+2025-12-25 11:37:45,349 - INFO - Val loss decrease from 174.8054 to 159.4038, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch4.tar
+2025-12-25 11:39:56,391 - INFO - epoch complete!
+2025-12-25 11:39:56,393 - INFO - evaluating now!
+2025-12-25 11:40:13,290 - INFO - Epoch [5/200] (4014) train_loss: 31.1683, val_loss: 161.3789, lr: 0.000998, 147.94s
+2025-12-25 11:42:25,915 - INFO - epoch complete!
+2025-12-25 11:42:25,917 - INFO - evaluating now!
+2025-12-25 11:42:42,633 - INFO - Epoch [6/200] (4683) train_loss: 29.5939, val_loss: 159.3640, lr: 0.000997, 149.34s
+2025-12-25 11:42:42,776 - INFO - Saved model at 6
+2025-12-25 11:42:42,776 - INFO - Val loss decrease from 159.4038 to 159.3640, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch6.tar
+2025-12-25 11:44:53,275 - INFO - epoch complete!
+2025-12-25 11:44:53,277 - INFO - evaluating now!
+2025-12-25 11:45:10,255 - INFO - Epoch [7/200] (5352) train_loss: 28.9291, val_loss: 159.7182, lr: 0.000996, 147.48s
+2025-12-25 11:45:49,581 - INFO - Training: task_level increase from 2 to 3
+2025-12-25 11:45:49,582 - INFO - Current batches_seen is 5552
+2025-12-25 11:47:21,275 - INFO - epoch complete!
+2025-12-25 11:47:21,275 - INFO - evaluating now!
+2025-12-25 11:47:38,134 - INFO - Epoch [8/200] (6021) train_loss: 29.4776, val_loss: 159.6908, lr: 0.000996, 147.88s
+2025-12-25 11:49:49,490 - INFO - epoch complete!
+2025-12-25 11:49:49,491 - INFO - evaluating now!
+2025-12-25 11:50:06,390 - INFO - Epoch [9/200] (6690) train_loss: 29.0457, val_loss: 160.0219, lr: 0.000994, 148.26s
+2025-12-25 11:52:17,566 - INFO - epoch complete!
+2025-12-25 11:52:17,567 - INFO - evaluating now!
+2025-12-25 11:52:34,419 - INFO - Epoch [10/200] (7359) train_loss: 28.3222, val_loss: 160.8117, lr: 0.000993, 148.03s
+2025-12-25 11:54:46,232 - INFO - epoch complete!
+2025-12-25 11:54:46,234 - INFO - evaluating now!
+2025-12-25 11:55:03,205 - INFO - Epoch [11/200] (8028) train_loss: 27.7447, val_loss: 160.5767, lr: 0.000992, 148.79s
+2025-12-25 11:56:02,431 - INFO - Training: task_level increase from 3 to 4
+2025-12-25 11:56:02,432 - INFO - Current batches_seen is 8328
+2025-12-25 11:57:14,993 - INFO - epoch complete!
+2025-12-25 11:57:14,995 - INFO - evaluating now!
+2025-12-25 11:57:31,876 - INFO - Epoch [12/200] (8697) train_loss: 29.5916, val_loss: 143.5355, lr: 0.000991, 148.67s
+2025-12-25 11:57:32,053 - INFO - Saved model at 12
+2025-12-25 11:57:32,054 - INFO - Val loss decrease from 159.3640 to 143.5355, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch12.tar
+2025-12-25 11:59:43,944 - INFO - epoch complete!
+2025-12-25 11:59:43,946 - INFO - evaluating now!
+2025-12-25 12:00:00,901 - INFO - Epoch [13/200] (9366) train_loss: 27.9782, val_loss: 143.5023, lr: 0.000989, 148.85s
+2025-12-25 12:00:01,066 - INFO - Saved model at 13
+2025-12-25 12:00:01,067 - INFO - Val loss decrease from 143.5355 to 143.5023, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch13.tar
+2025-12-25 12:02:29,892 - INFO - epoch complete!
+2025-12-25 12:02:29,893 - INFO - evaluating now!
+2025-12-25 12:02:49,694 - INFO - Epoch [14/200] (10035) train_loss: 27.5100, val_loss: 144.2594, lr: 0.000988, 168.63s
+2025-12-25 12:05:24,383 - INFO - epoch complete!
+2025-12-25 12:05:24,384 - INFO - evaluating now!
+2025-12-25 12:05:44,323 - INFO - Epoch [15/200] (10704) train_loss: 27.2309, val_loss: 145.0510, lr: 0.000986, 174.63s
+2025-12-25 12:07:14,595 - INFO - Training: task_level increase from 4 to 5
+2025-12-25 12:07:14,596 - INFO - Current batches_seen is 11104
+2025-12-25 12:08:16,005 - INFO - epoch complete!
+2025-12-25 12:08:16,005 - INFO - evaluating now!
+2025-12-25 12:08:35,508 - INFO - Epoch [16/200] (11373) train_loss: 30.3750, val_loss: 129.1674, lr: 0.000984, 171.18s
+2025-12-25 12:08:35,728 - INFO - Saved model at 16
+2025-12-25 12:08:35,728 - INFO - Val loss decrease from 143.5023 to 129.1674, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch16.tar
+2025-12-25 12:11:08,569 - INFO - epoch complete!
+2025-12-25 12:11:08,570 - INFO - evaluating now!
+2025-12-25 12:11:27,961 - INFO - Epoch [17/200] (12042) train_loss: 27.4435, val_loss: 129.2036, lr: 0.000982, 172.23s
+2025-12-25 12:13:59,445 - INFO - epoch complete!
+2025-12-25 12:13:59,447 - INFO - evaluating now!
+2025-12-25 12:14:19,046 - INFO - Epoch [18/200] (12711) train_loss: 27.2441, val_loss: 129.6083, lr: 0.000980, 171.08s
+2025-12-25 12:16:49,954 - INFO - epoch complete!
+2025-12-25 12:16:49,955 - INFO - evaluating now!
+2025-12-25 12:17:09,389 - INFO - Epoch [19/200] (13380) train_loss: 26.9403, val_loss: 130.0107, lr: 0.000978, 170.34s
+2025-12-25 12:19:02,646 - INFO - Training: task_level increase from 5 to 6
+2025-12-25 12:19:02,647 - INFO - Current batches_seen is 13880
+2025-12-25 12:19:40,623 - INFO - epoch complete!
+2025-12-25 12:19:40,624 - INFO - evaluating now!
+2025-12-25 12:19:59,848 - INFO - Epoch [20/200] (14049) train_loss: 27.4495, val_loss: 114.4179, lr: 0.000976, 170.46s
+2025-12-25 12:20:00,034 - INFO - Saved model at 20
+2025-12-25 12:20:00,034 - INFO - Val loss decrease from 129.1674 to 114.4179, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch20.tar
+2025-12-25 12:22:25,602 - INFO - epoch complete!
+2025-12-25 12:22:25,603 - INFO - evaluating now!
+2025-12-25 12:22:42,851 - INFO - Epoch [21/200] (14718) train_loss: 27.1425, val_loss: 113.9766, lr: 0.000973, 162.82s
+2025-12-25 12:22:43,060 - INFO - Saved model at 21
+2025-12-25 12:22:43,061 - INFO - Val loss decrease from 114.4179 to 113.9766, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch21.tar
+2025-12-25 12:24:55,735 - INFO - epoch complete!
+2025-12-25 12:24:55,737 - INFO - evaluating now!
+2025-12-25 12:25:12,472 - INFO - Epoch [22/200] (15387) train_loss: 26.7525, val_loss: 113.6780, lr: 0.000971, 149.41s
+2025-12-25 12:25:12,622 - INFO - Saved model at 22
+2025-12-25 12:25:12,623 - INFO - Val loss decrease from 113.9766 to 113.6780, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch22.tar
+2025-12-25 12:27:26,272 - INFO - epoch complete!
+2025-12-25 12:27:26,273 - INFO - evaluating now!
+2025-12-25 12:27:43,148 - INFO - Epoch [23/200] (16056) train_loss: 26.6041, val_loss: 113.9798, lr: 0.000968, 150.53s
+2025-12-25 12:29:41,700 - INFO - Training: task_level increase from 6 to 7
+2025-12-25 12:29:41,700 - INFO - Current batches_seen is 16656
+2025-12-25 12:29:55,317 - INFO - epoch complete!
+2025-12-25 12:29:55,319 - INFO - evaluating now!
+2025-12-25 12:30:12,054 - INFO - Epoch [24/200] (16725) train_loss: 27.1944, val_loss: 99.3743, lr: 0.000966, 148.91s
+2025-12-25 12:30:12,237 - INFO - Saved model at 24
+2025-12-25 12:30:12,238 - INFO - Val loss decrease from 113.6780 to 99.3743, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch24.tar
+2025-12-25 12:32:25,047 - INFO - epoch complete!
+2025-12-25 12:32:25,049 - INFO - evaluating now!
+2025-12-25 12:32:41,780 - INFO - Epoch [25/200] (17394) train_loss: 26.9562, val_loss: 97.4106, lr: 0.000963, 149.54s
+2025-12-25 12:32:41,951 - INFO - Saved model at 25
+2025-12-25 12:32:41,951 - INFO - Val loss decrease from 99.3743 to 97.4106, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch25.tar
+2025-12-25 12:34:54,243 - INFO - epoch complete!
+2025-12-25 12:34:54,245 - INFO - evaluating now!
+2025-12-25 12:35:11,041 - INFO - Epoch [26/200] (18063) train_loss: 26.6357, val_loss: 97.7495, lr: 0.000960, 149.09s
+2025-12-25 12:37:24,702 - INFO - epoch complete!
+2025-12-25 12:37:24,704 - INFO - evaluating now!
+2025-12-25 12:37:41,387 - INFO - Epoch [27/200] (18732) train_loss: 26.3612, val_loss: 98.4431, lr: 0.000957, 150.35s
+2025-12-25 12:39:54,539 - INFO - epoch complete!
+2025-12-25 12:39:54,540 - INFO - evaluating now!
+2025-12-25 12:40:11,450 - INFO - Epoch [28/200] (19401) train_loss: 26.2573, val_loss: 98.1619, lr: 0.000954, 150.06s
+2025-12-25 12:40:17,753 - INFO - Training: task_level increase from 7 to 8
+2025-12-25 12:40:17,754 - INFO - Current batches_seen is 19432
+2025-12-25 12:42:25,021 - INFO - epoch complete!
+2025-12-25 12:42:25,022 - INFO - evaluating now!
+2025-12-25 12:42:41,736 - INFO - Epoch [29/200] (20070) train_loss: 26.7803, val_loss: 89.0258, lr: 0.000951, 150.29s
+2025-12-25 12:42:41,896 - INFO - Saved model at 29
+2025-12-25 12:42:41,897 - INFO - Val loss decrease from 97.4106 to 89.0258, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch29.tar
+2025-12-25 12:44:55,627 - INFO - epoch complete!
+2025-12-25 12:44:55,633 - INFO - evaluating now!
+2025-12-25 12:45:12,536 - INFO - Epoch [30/200] (20739) train_loss: 26.4076, val_loss: 88.5821, lr: 0.000948, 150.64s
+2025-12-25 12:45:12,709 - INFO - Saved model at 30
+2025-12-25 12:45:12,710 - INFO - Val loss decrease from 89.0258 to 88.5821, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch30.tar
+2025-12-25 12:47:26,472 - INFO - epoch complete!
+2025-12-25 12:47:26,474 - INFO - evaluating now!
+2025-12-25 12:47:43,202 - INFO - Epoch [31/200] (21408) train_loss: 26.2077, val_loss: 88.7794, lr: 0.000944, 150.49s
+2025-12-25 12:49:56,551 - INFO - epoch complete!
+2025-12-25 12:49:56,553 - INFO - evaluating now!
+2025-12-25 12:50:13,408 - INFO - Epoch [32/200] (22077) train_loss: 25.9690, val_loss: 89.1071, lr: 0.000941, 150.21s
+2025-12-25 12:50:39,745 - INFO - Training: task_level increase from 8 to 9
+2025-12-25 12:50:39,745 - INFO - Current batches_seen is 22208
+2025-12-25 12:52:27,808 - INFO - epoch complete!
+2025-12-25 12:52:27,809 - INFO - evaluating now!
+2025-12-25 12:52:44,573 - INFO - Epoch [33/200] (22746) train_loss: 26.7283, val_loss: 75.2183, lr: 0.000937, 151.16s
+2025-12-25 12:52:44,719 - INFO - Saved model at 33
+2025-12-25 12:52:44,720 - INFO - Val loss decrease from 88.5821 to 75.2183, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch33.tar
+2025-12-25 12:54:58,752 - INFO - epoch complete!
+2025-12-25 12:54:58,752 - INFO - evaluating now!
+2025-12-25 12:55:15,612 - INFO - Epoch [34/200] (23415) train_loss: 26.1801, val_loss: 75.5063, lr: 0.000934, 150.89s
+2025-12-25 12:57:29,106 - INFO - epoch complete!
+2025-12-25 12:57:29,108 - INFO - evaluating now!
+2025-12-25 12:57:46,009 - INFO - Epoch [35/200] (24084) train_loss: 26.1153, val_loss: 75.0410, lr: 0.000930, 150.40s
+2025-12-25 12:57:46,367 - INFO - Saved model at 35
+2025-12-25 12:57:46,367 - INFO - Val loss decrease from 75.2183 to 75.0410, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch35.tar
+2025-12-25 13:00:00,247 - INFO - epoch complete!
+2025-12-25 13:00:00,249 - INFO - evaluating now!
+2025-12-25 13:00:17,126 - INFO - Epoch [36/200] (24753) train_loss: 26.0657, val_loss: 75.4594, lr: 0.000926, 150.76s
+2025-12-25 13:01:03,323 - INFO - Training: task_level increase from 9 to 10
+2025-12-25 13:01:03,323 - INFO - Current batches_seen is 24984
+2025-12-25 13:02:31,117 - INFO - epoch complete!
+2025-12-25 13:02:31,119 - INFO - evaluating now!
+2025-12-25 13:02:47,913 - INFO - Epoch [37/200] (25422) train_loss: 26.8687, val_loss: 58.0181, lr: 0.000922, 150.79s
+2025-12-25 13:02:48,084 - INFO - Saved model at 37
+2025-12-25 13:02:48,084 - INFO - Val loss decrease from 75.0410 to 58.0181, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch37.tar
+2025-12-25 13:05:02,461 - INFO - epoch complete!
+2025-12-25 13:05:02,463 - INFO - evaluating now!
+2025-12-25 13:05:19,175 - INFO - Epoch [38/200] (26091) train_loss: 26.2178, val_loss: 57.9409, lr: 0.000918, 151.09s
+2025-12-25 13:05:19,379 - INFO - Saved model at 38
+2025-12-25 13:05:19,379 - INFO - Val loss decrease from 58.0181 to 57.9409, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch38.tar
+2025-12-25 13:07:33,553 - INFO - epoch complete!
+2025-12-25 13:07:33,555 - INFO - evaluating now!
+2025-12-25 13:07:50,360 - INFO - Epoch [39/200] (26760) train_loss: 26.1531, val_loss: 57.3323, lr: 0.000914, 150.98s
+2025-12-25 13:07:50,529 - INFO - Saved model at 39
+2025-12-25 13:07:50,530 - INFO - Val loss decrease from 57.9409 to 57.3323, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch39.tar
+2025-12-25 13:10:04,665 - INFO - epoch complete!
+2025-12-25 13:10:04,666 - INFO - evaluating now!
+2025-12-25 13:10:21,369 - INFO - Epoch [40/200] (27429) train_loss: 26.0142, val_loss: 57.9422, lr: 0.000910, 150.84s
+2025-12-25 13:11:28,038 - INFO - Training: task_level increase from 10 to 11
+2025-12-25 13:11:28,038 - INFO - Current batches_seen is 27760
+2025-12-25 13:12:35,877 - INFO - epoch complete!
+2025-12-25 13:12:35,877 - INFO - evaluating now!
+2025-12-25 13:12:52,655 - INFO - Epoch [41/200] (28098) train_loss: 26.5799, val_loss: 43.9452, lr: 0.000906, 151.28s
+2025-12-25 13:12:52,823 - INFO - Saved model at 41
+2025-12-25 13:12:52,824 - INFO - Val loss decrease from 57.3323 to 43.9452, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch41.tar
+2025-12-25 13:15:07,119 - INFO - epoch complete!
+2025-12-25 13:15:07,119 - INFO - evaluating now!
+2025-12-25 13:15:23,943 - INFO - Epoch [42/200] (28767) train_loss: 26.1960, val_loss: 43.5529, lr: 0.000901, 151.12s
+2025-12-25 13:15:24,113 - INFO - Saved model at 42
+2025-12-25 13:15:24,114 - INFO - Val loss decrease from 43.9452 to 43.5529, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch42.tar
+2025-12-25 13:17:39,089 - INFO - epoch complete!
+2025-12-25 13:17:39,090 - INFO - evaluating now!
+2025-12-25 13:17:55,863 - INFO - Epoch [43/200] (29436) train_loss: 26.1432, val_loss: 43.5898, lr: 0.000897, 151.75s
+2025-12-25 13:20:10,387 - INFO - epoch complete!
+2025-12-25 13:20:10,389 - INFO - evaluating now!
+2025-12-25 13:20:27,085 - INFO - Epoch [44/200] (30105) train_loss: 26.0455, val_loss: 43.8203, lr: 0.000892, 151.22s
+2025-12-25 13:21:53,546 - INFO - Training: task_level increase from 11 to 12
+2025-12-25 13:21:53,546 - INFO - Current batches_seen is 30536
+2025-12-25 13:22:41,512 - INFO - epoch complete!
+2025-12-25 13:22:41,514 - INFO - evaluating now!
+2025-12-25 13:22:58,247 - INFO - Epoch [45/200] (30774) train_loss: 26.3980, val_loss: 26.1008, lr: 0.000888, 151.16s
+2025-12-25 13:22:58,417 - INFO - Saved model at 45
+2025-12-25 13:22:58,418 - INFO - Val loss decrease from 43.5529 to 26.1008, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch45.tar
+2025-12-25 13:25:13,119 - INFO - epoch complete!
+2025-12-25 13:25:13,120 - INFO - evaluating now!
+2025-12-25 13:25:29,873 - INFO - Epoch [46/200] (31443) train_loss: 26.4002, val_loss: 26.6015, lr: 0.000883, 151.45s
+2025-12-25 13:27:45,007 - INFO - epoch complete!
+2025-12-25 13:27:45,009 - INFO - evaluating now!
+2025-12-25 13:28:01,924 - INFO - Epoch [47/200] (32112) train_loss: 26.1207, val_loss: 25.6179, lr: 0.000878, 152.05s
+2025-12-25 13:28:02,091 - INFO - Saved model at 47
+2025-12-25 13:28:02,092 - INFO - Val loss decrease from 26.1008 to 25.6179, saving to ./libcity/cache/27357/model_cache/SDGFormer_PeMS08_epoch47.tar
+2025-12-25 13:30:17,056 - INFO - epoch complete!
+2025-12-25 13:30:17,057 - INFO - evaluating now!
+2025-12-25 13:30:33,912 - INFO - Epoch [48/200] (32781) train_loss: 26.1218, val_loss: 26.5545, lr: 0.000873, 151.82s
+2025-12-25 13:32:48,348 - INFO - epoch complete!
+2025-12-25 13:32:48,349 - INFO - evaluating now!
+2025-12-25 13:33:05,045 - INFO - Epoch [49/200] (33450) train_loss: 26.1901, val_loss: 25.6713, lr: 0.000868, 151.13s
+2025-12-25 13:35:20,959 - INFO - epoch complete!
+2025-12-25 13:35:20,961 - INFO - evaluating now!
+2025-12-25 13:35:37,959 - INFO - Epoch [50/200] (34119) train_loss: 26.0555, val_loss: 25.7080, lr: 0.000863, 152.91s
+2025-12-25 13:37:56,122 - INFO - epoch complete!
+2025-12-25 13:37:56,123 - INFO - evaluating now!
+2025-12-25 13:38:12,894 - INFO - Epoch [51/200] (34788) train_loss: 25.8864, val_loss: 25.7012, lr: 0.000858, 154.93s
+2025-12-25 13:40:29,078 - INFO - epoch complete!
+2025-12-25 13:40:29,079 - INFO - evaluating now!
+2025-12-25 13:40:45,952 - INFO - Epoch [52/200] (35457) train_loss: 25.7848, val_loss: 25.8198, lr: 0.000853, 153.06s
+2025-12-25 13:43:02,225 - INFO - epoch complete!
+2025-12-25 13:43:02,226 - INFO - evaluating now!
+2025-12-25 13:43:18,943 - INFO - Epoch [53/200] (36126) train_loss: 25.7604, val_loss: 26.0139, lr: 0.000848, 152.99s
+2025-12-25 13:45:34,694 - INFO - epoch complete!
+2025-12-25 13:45:34,695 - INFO - evaluating now!
+2025-12-25 13:45:51,707 - INFO - Epoch [54/200] (36795) train_loss: 25.7136, val_loss: 25.9188, lr: 0.000842, 152.76s
+2025-12-25 13:48:07,257 - INFO - epoch complete!
+2025-12-25 13:48:07,259 - INFO - evaluating now!
+2025-12-25 13:48:24,161 - INFO - Epoch [55/200] (37464) train_loss: 25.6209, val_loss: 26.3254, lr: 0.000837, 152.45s
+2025-12-25 13:50:39,465 - INFO - epoch complete!
+2025-12-25 13:50:39,470 - INFO - evaluating now!
+2025-12-25 13:50:56,276 - INFO - Epoch [56/200] (38133) train_loss: 25.5428, val_loss: 26.8486, lr: 0.000831, 152.11s
+2025-12-25 13:53:12,394 - INFO - epoch complete!
+2025-12-25 13:53:12,404 - INFO - evaluating now!
+2025-12-25 13:53:29,358 - INFO - Epoch [57/200] (38802) train_loss: 25.6450, val_loss: 25.8326, lr: 0.000826, 153.08s
+2025-12-25 13:55:46,044 - INFO - epoch complete!
+2025-12-25 13:55:46,046 - INFO - evaluating now!
+2025-12-25 13:56:03,192 - INFO - Epoch [58/200] (39471) train_loss: 25.5075, val_loss: 26.2063, lr: 0.000820, 153.83s
+2025-12-25 13:58:19,596 - INFO - epoch complete!
+2025-12-25 13:58:19,601 - INFO - evaluating now!
+2025-12-25 13:58:36,402 - INFO - Epoch [59/200] (40140) train_loss: 25.5175, val_loss: 26.2077, lr: 0.000815, 153.21s
+2025-12-25 14:00:52,493 - INFO - epoch complete!
+2025-12-25 14:00:52,496 - INFO - evaluating now!
+2025-12-25 14:01:09,284 - INFO - Epoch [60/200] (40809) train_loss: 25.3708, val_loss: 26.0069, lr: 0.000809, 152.88s
+2025-12-25 14:03:25,553 - INFO - epoch complete!
+2025-12-25 14:03:25,555 - INFO - evaluating now!
+2025-12-25 14:03:42,615 - INFO - Epoch [61/200] (41478) train_loss: 25.4429, val_loss: 26.8062, lr: 0.000803, 153.33s
+2025-12-25 14:05:58,775 - INFO - epoch complete!
+2025-12-25 14:05:58,776 - INFO - evaluating now!
+2025-12-25 14:06:15,684 - INFO - Epoch [62/200] (42147) train_loss: 25.2936, val_loss: 25.9624, lr: 0.000797, 153.07s
+2025-12-25 14:08:31,240 - INFO - epoch complete!
+2025-12-25 14:08:31,241 - INFO - evaluating now!
+2025-12-25 14:08:48,047 - INFO - Epoch [63/200] (42816) train_loss: 25.4038, val_loss: 25.7842, lr: 0.000791, 152.36s
+2025-12-25 14:11:03,641 - INFO - epoch complete!
+2025-12-25 14:11:03,642 - INFO - evaluating now!
+2025-12-25 14:11:20,489 - INFO - Epoch [64/200] (43485) train_loss: 25.2991, val_loss: 25.8304, lr: 0.000785, 152.44s
+2025-12-25 14:13:36,769 - INFO - epoch complete!
+2025-12-25 14:13:36,770 - INFO - evaluating now!
+2025-12-25 14:13:53,794 - INFO - Epoch [65/200] (44154) train_loss: 25.1487, val_loss: 26.2325, lr: 0.000779, 153.30s
+2025-12-25 14:16:09,498 - INFO - epoch complete!
+2025-12-25 14:16:09,500 - INFO - evaluating now!
+2025-12-25 14:16:26,457 - INFO - Epoch [66/200] (44823) train_loss: 25.1174, val_loss: 25.8202, lr: 0.000773, 152.66s
+2025-12-25 14:18:42,507 - INFO - epoch complete!
+2025-12-25 14:18:42,508 - INFO - evaluating now!
+2025-12-25 14:18:59,492 - INFO - Epoch [67/200] (45492) train_loss: 25.2001, val_loss: 26.1575, lr: 0.000767, 153.03s
+2025-12-25 14:21:15,735 - INFO - epoch complete!
+2025-12-25 14:21:15,737 - INFO - evaluating now!
+2025-12-25 14:21:32,635 - INFO - Epoch [68/200] (46161) train_loss: 25.2065, val_loss: 26.6127, lr: 0.000761, 153.14s
+2025-12-25 14:23:49,165 - INFO - epoch complete!
+2025-12-25 14:23:49,166 - INFO - evaluating now!
+2025-12-25 14:24:06,112 - INFO - Epoch [69/200] (46830) train_loss: 25.0479, val_loss: 25.8693, lr: 0.000754, 153.48s
+2025-12-25 14:26:22,585 - INFO - epoch complete!
+2025-12-25 14:26:22,587 - INFO - evaluating now!
+2025-12-25 14:26:39,344 - INFO - Epoch [70/200] (47499) train_loss: 25.1356, val_loss: 26.1979, lr: 0.000748, 153.23s
+2025-12-25 14:28:56,026 - INFO - epoch complete!
+2025-12-25 14:28:56,028 - INFO - evaluating now!
+2025-12-25 14:29:13,013 - INFO - Epoch [71/200] (48168) train_loss: 25.0354, val_loss: 25.8255, lr: 0.000742, 153.67s
+2025-12-25 14:31:29,285 - INFO - epoch complete!
+2025-12-25 14:31:29,287 - INFO - evaluating now!
+2025-12-25 14:31:46,035 - INFO - Epoch [72/200] (48837) train_loss: 24.9749, val_loss: 26.3707, lr: 0.000735, 153.02s
+2025-12-25 14:34:01,737 - INFO - epoch complete!
+2025-12-25 14:34:01,738 - INFO - evaluating now!
+2025-12-25 14:34:18,585 - INFO - Epoch [73/200] (49506) train_loss: 24.8947, val_loss: 26.2141, lr: 0.000729, 152.55s
+2025-12-25 14:36:34,381 - INFO - epoch complete!
+2025-12-25 14:36:34,383 - INFO - evaluating now!
+2025-12-25 14:36:51,185 - INFO - Epoch [74/200] (50175) train_loss: 24.9070, val_loss: 27.0761, lr: 0.000722, 152.60s
+2025-12-25 14:39:08,134 - INFO - epoch complete!
+2025-12-25 14:39:08,136 - INFO - evaluating now!
+2025-12-25 14:39:24,950 - INFO - Epoch [75/200] (50844) train_loss: 24.8811, val_loss: 26.2340, lr: 0.000716, 153.76s
+2025-12-25 14:41:41,027 - INFO - epoch complete!
+2025-12-25 14:41:41,028 - INFO - evaluating now!
+2025-12-25 14:41:57,880 - INFO - Epoch [76/200] (51513) train_loss: 24.7987, val_loss: 26.2398, lr: 0.000709, 152.93s
+2025-12-25 14:44:14,157 - INFO - epoch complete!
+2025-12-25 14:44:14,159 - INFO - evaluating now!
+2025-12-25 14:44:31,143 - INFO - Epoch [77/200] (52182) train_loss: 24.9346, val_loss: 26.4360, lr: 0.000702, 153.26s
+2025-12-25 14:46:48,169 - INFO - epoch complete!
+2025-12-25 14:46:48,169 - INFO - evaluating now!
+2025-12-25 14:47:05,139 - INFO - Epoch [78/200] (52851) train_loss: 24.6995, val_loss: 26.4836, lr: 0.000696, 153.99s
+2025-12-25 14:49:22,226 - INFO - epoch complete!
+2025-12-25 14:49:22,227 - INFO - evaluating now!
+2025-12-25 14:49:39,118 - INFO - Epoch [79/200] (53520) train_loss: 24.7585, val_loss: 26.4356, lr: 0.000689, 153.98s
+2025-12-25 14:51:55,130 - INFO - epoch complete!
+2025-12-25 14:51:55,131 - INFO - evaluating now!
+2025-12-25 14:52:12,113 - INFO - Epoch [80/200] (54189) train_loss: 24.7264, val_loss: 26.1036, lr: 0.000682, 152.99s
+2025-12-25 14:54:28,643 - INFO - epoch complete!
+2025-12-25 14:54:28,645 - INFO - evaluating now!
+2025-12-25 14:54:45,719 - INFO - Epoch [81/200] (54858) train_loss: 24.7244, val_loss: 26.0114, lr: 0.000676, 153.61s
+2025-12-25 14:57:01,616 - INFO - epoch complete!
+2025-12-25 14:57:01,618 - INFO - evaluating now!
+2025-12-25 14:57:18,818 - INFO - Epoch [82/200] (55527) train_loss: 24.7122, val_loss: 26.0671, lr: 0.000669, 153.10s
+2025-12-25 14:59:35,048 - INFO - epoch complete!
+2025-12-25 14:59:35,049 - INFO - evaluating now!
+2025-12-25 14:59:51,809 - INFO - Epoch [83/200] (56196) train_loss: 24.6212, val_loss: 26.4140, lr: 0.000662, 152.99s
+2025-12-25 15:02:08,368 - INFO - epoch complete!
+2025-12-25 15:02:08,370 - INFO - evaluating now!
+2025-12-25 15:02:25,249 - INFO - Epoch [84/200] (56865) train_loss: 24.6565, val_loss: 26.1301, lr: 0.000655, 153.44s
+2025-12-25 15:04:40,800 - INFO - epoch complete!
+2025-12-25 15:04:40,801 - INFO - evaluating now!
+2025-12-25 15:04:57,576 - INFO - Epoch [85/200] (57534) train_loss: 24.5289, val_loss: 25.9263, lr: 0.000648, 152.33s
+2025-12-25 15:07:13,280 - INFO - epoch complete!
+2025-12-25 15:07:13,281 - INFO - evaluating now!
+2025-12-25 15:07:30,436 - INFO - Epoch [86/200] (58203) train_loss: 24.5640, val_loss: 26.5767, lr: 0.000641, 152.86s
+2025-12-25 15:09:46,480 - INFO - epoch complete!
+2025-12-25 15:09:46,482 - INFO - evaluating now!
+2025-12-25 15:10:03,259 - INFO - Epoch [87/200] (58872) train_loss: 24.5282, val_loss: 25.8812, lr: 0.000634, 152.82s
+2025-12-25 15:12:19,843 - INFO - epoch complete!
+2025-12-25 15:12:19,845 - INFO - evaluating now!
+2025-12-25 15:12:36,759 - INFO - Epoch [88/200] (59541) train_loss: 24.4996, val_loss: 26.4615, lr: 0.000627, 153.50s
+2025-12-25 15:14:52,808 - INFO - epoch complete!
+2025-12-25 15:14:52,810 - INFO - evaluating now!
+2025-12-25 15:15:09,632 - INFO - Epoch [89/200] (60210) train_loss: 24.5235, val_loss: 26.6492, lr: 0.000620, 152.87s
+2025-12-25 15:17:25,936 - INFO - epoch complete!
+2025-12-25 15:17:25,939 - INFO - evaluating now!
+2025-12-25 15:17:42,853 - INFO - Epoch [90/200] (60879) train_loss: 24.4363, val_loss: 25.9788, lr: 0.000613, 153.22s
+2025-12-25 15:19:59,387 - INFO - epoch complete!
+2025-12-25 15:19:59,388 - INFO - evaluating now!
+2025-12-25 15:20:16,275 - INFO - Epoch [91/200] (61548) train_loss: 24.4531, val_loss: 27.8320, lr: 0.000606, 153.42s
+2025-12-25 15:22:32,325 - INFO - epoch complete!
+2025-12-25 15:22:32,327 - INFO - evaluating now!
+2025-12-25 15:22:49,176 - INFO - Epoch [92/200] (62217) train_loss: 24.4350, val_loss: 26.2212, lr: 0.000599, 152.90s
+2025-12-25 15:25:05,137 - INFO - epoch complete!
+2025-12-25 15:25:05,139 - INFO - evaluating now!
+2025-12-25 15:25:22,051 - INFO - Epoch [93/200] (62886) train_loss: 24.3254, val_loss: 26.1648, lr: 0.000592, 152.87s
+2025-12-25 15:27:38,099 - INFO - epoch complete!
+2025-12-25 15:27:38,101 - INFO - evaluating now!
+2025-12-25 15:27:55,026 - INFO - Epoch [94/200] (63555) train_loss: 24.3838, val_loss: 25.8762, lr: 0.000585, 152.97s
+2025-12-25 15:30:11,132 - INFO - epoch complete!
+2025-12-25 15:30:11,133 - INFO - evaluating now!
+2025-12-25 15:30:28,039 - INFO - Epoch [95/200] (64224) train_loss: 24.2601, val_loss: 26.0429, lr: 0.000578, 153.01s
+2025-12-25 15:32:43,878 - INFO - epoch complete!
+2025-12-25 15:32:43,878 - INFO - evaluating now!
+2025-12-25 15:33:00,714 - INFO - Epoch [96/200] (64893) train_loss: 24.2297, val_loss: 26.2437, lr: 0.000571, 152.67s
+2025-12-25 15:35:16,702 - INFO - epoch complete!
+2025-12-25 15:35:16,704 - INFO - evaluating now!
+2025-12-25 15:35:33,694 - INFO - Epoch [97/200] (65562) train_loss: 24.2321, val_loss: 25.9499, lr: 0.000564, 152.98s
+2025-12-25 15:35:33,694 - WARNING - Early stopping at epoch: 97
+2025-12-25 15:35:33,695 - INFO - Trained totally 98 epochs, average train time is 135.783s, average eval time is 17.038s
+2025-12-25 15:35:33,944 - INFO - Loaded model at 47
+2025-12-25 15:35:33,948 - INFO - Saved model at ./libcity/cache/27357/model_cache/SDGFormer_PeMS08.m
+2025-12-25 15:35:34,114 - INFO - Start evaluating ...
+2025-12-25 15:35:56,584 - INFO - Note that you select the average mode to evaluate!
+2025-12-25 15:35:56,595 - INFO - Evaluate result is saved at ./libcity/cache/27357/evaluate_cache\2025_12_25_15_35_56_SDGFormer_PeMS08_average.csv
+2025-12-25 15:35:56,608 - INFO - 
+          MAE  MAPE       RMSE  masked_MAE  masked_MAPE  masked_RMSE
+1   11.900389   inf  19.584375   11.913372     0.081631    19.456255
+2   12.068874   inf  20.078735   12.082129     0.082406    19.950636
+3   12.252546   inf  20.512098   12.266731     0.083012    20.388039
+4   12.394697   inf  20.873772   12.409650     0.083678    20.755732
+5   12.510222   inf  21.174501   12.524905     0.085249    21.060202
+6   12.615851   inf  21.450926   12.630783     0.085929    21.338459
+7   12.717692   inf  21.703192   12.732950     0.086521    21.593086
+8   12.818947   inf  21.938297   12.834521     0.087101    21.830202
+9   12.916059   inf  22.150339   12.931864     0.087760    22.043926
+10  13.019111   inf  22.350395   13.035267     0.088409    22.245562
+11  13.158617   inf  22.559860   13.175230     0.089201    22.456312
+12  13.309248   inf  22.785526   13.326308     0.090122    22.683111
